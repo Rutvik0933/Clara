@@ -312,6 +312,7 @@ function _checkLegacyDraft() {
 
 function _publishLegacyDraft() {
   var legacy = getLegacyClaraDraft(); if (!legacy) return;
+  if (!confirm('Publish the OLD edits from this computer?\n\nThis replaces the products, prices and photos currently on your live website.')) return;
   if (legacy.map && (legacy.map.latitude === 22.3072 || legacy.map.latitude === '22.3072')) delete legacy.map;
   if (legacy.map) delete legacy.map.apiKey;
   _adminData = deepMerge(_clone(defaultClaraData), legacy);
@@ -324,7 +325,6 @@ function _publishLegacyDraft() {
 }
 
 function _discardLegacyDraft() {
-  if (!confirm('Discard the edits that were saved only on this computer? They were never shown on the website.')) return;
   try { localStorage.setItem(LEGACY_HANDLED_KEY, '1'); localStorage.removeItem('claraData'); } catch (err) {}
   _checkLegacyDraft();
 }
