@@ -23,8 +23,8 @@
   <meta property="og:url" content="https://pureluxuriouswater.com/" />
   <meta property="og:site_name" content="PureLuxurious Water" />
   <meta property="og:title" content="PureLuxurious Water | Pure CLARA – Premium Drinking Water" />
-  <meta property="og:description" content="Gujarat's most premium packaged drinking water. Pure CLARA by AR Beverages – BIS certified, 7-stage purified, river-sourced. Available in 200ml to 20L." />
-  <meta property="og:image" content="https://pureluxuriouswater.com/images/clara_real_bottle.png" />
+  <meta property="og:description" content="Gujarat's most premium packaged drinking water. Pure CLARA by AR Beverages – BIS certified, 7-stage purified, Narmada foothills rivulet water. Green Haven &amp; Artist Editions from 200 ml to 1 litre." />
+  <meta property="og:image" content="https://pureluxuriouswater.com/images/real/lineup.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Pure CLARA Premium Water Bottle" />
@@ -34,7 +34,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="PureLuxurious Water | Pure CLARA" />
   <meta name="twitter:description" content="Gujarat's premium packaged drinking water. BIS certified, 7-stage purified. Feel the purity in every drop." />
-  <meta name="twitter:image" content="https://pureluxuriouswater.com/images/clara_real_bottle.png" />
+  <meta name="twitter:image" content="https://pureluxuriouswater.com/images/real/lineup.jpg" />
 
   <!-- ===== STRUCTURED DATA – Brand & product ===== -->
   <script type="application/ld+json">
@@ -86,7 +86,7 @@
         "@id": "https://pureluxuriouswater.com/#localbusiness",
         "name": "Pure CLARA Water by AR Beverages",
         "url": "https://pureluxuriouswater.com/",
-        "image": "https://pureluxuriouswater.com/images/clara_real_bottle.png",
+        "image": "https://pureluxuriouswater.com/images/real/lineup.jpg",
         "telephone": "+91-96625-50051",
         "email": "info@pureclarawater.com",
         "address": {
@@ -111,11 +111,11 @@
       },
       {
         "@type": "Product",
-        "@id": "https://pureluxuriouswater.com/#clara-750ml",
-        "name": "Pure CLARA 750 ml Packaged Drinking Water",
+        "@id": "https://pureluxuriouswater.com/#green-haven-500ml",
+        "name": "Pure CLARA Green Haven 500 ml Packaged Drinking Water",
         "brand": { "@type": "Brand", "name": "Pure CLARA" },
-        "description": "750 ml non-carbonated packaged drinking water from Pure CLARA.",
-        "image": "https://pureluxuriouswater.com/images/clara_real_bottle.png",
+        "description": "500 ml Green Haven Edition packaged drinking water: rivulet water from the Narmada foothills, with minerals.",
+        "image": "https://pureluxuriouswater.com/images/real/lineup.jpg",
         "url": "https://pureluxuriouswater.com/#products",
         "offers": {
           "@type": "Offer",
@@ -132,152 +132,264 @@
   <!-- ===== FONTS & STYLES ===== -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@600;700&family=Orbitron:wght@800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
   <!-- ===== LOADING SCREEN ===== -->
-  <div id="loader" class="loader">
-    <div class="loader-content">
-      <div class="loader-drop"></div>
-      <div class="loader-logo">
-        <span class="loader-pure">pure</span>
-        <span class="loader-clara">CLARA</span>
-      </div>
-      <div class="loader-bar"><div class="loader-fill"></div></div>
-    </div>
+  <div id="loader" class="loader" aria-hidden="true">
+    <div class="loader-drop"></div>
   </div>
 
   <!-- ===== NAVBAR ===== -->
-  <nav id="navbar" class="navbar">
+  <nav id="navbar" class="navbar" aria-label="Main">
     <div class="nav-container">
-      <a href="#home" class="nav-logo" id="nav-logo-link">
+      <a href="#home" class="nav-logo" id="nav-logo-link" aria-label="Pure CLARA home">
         <span class="logo-pure">pure</span>
         <span class="logo-clara">CLARA</span>
         <span class="logo-tm">™</span>
       </a>
       <ul class="nav-links" id="nav-links">
-        <li><a href="#home" class="nav-link active">Home</a></li>
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#campaign" class="nav-link">Campaign</a></li>
         <li><a href="#products" class="nav-link">Products</a></li>
-        <li><a href="#why-clara" class="nav-link">Why Clara</a></li>
-        <li><a href="#ar-beverages" class="nav-link">Venture</a></li>
-        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#purity" class="nav-link">Purity</a></li>
+        <li><a href="events.html" class="nav-link">Bulk &amp; Events</a></li>
+        <li><a href="#about" class="nav-link">Our Story</a></li>
+        <li><a href="#dealership" class="nav-link">Dealership</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
-        <li><a href="#map" class="nav-link">Location</a></li>
       </ul>
       <div class="nav-actions">
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <a href="#bulk-order" class="nav-cta">Order Now</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-controls="mobile-menu">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
     <div class="mobile-menu" id="mobile-menu">
-      <a href="#home" class="mobile-link">Home</a>
-      <a href="#about" class="mobile-link">About</a>
-      <a href="#campaign" class="mobile-link">Campaign</a>
       <a href="#products" class="mobile-link">Products</a>
-      <a href="#why-clara" class="mobile-link">Why Clara</a>
-      <a href="#ar-beverages" class="mobile-link">Venture</a>
-      <a href="#gallery" class="mobile-link">Gallery</a>
+      <a href="#purity" class="mobile-link">Purity</a>
+      <a href="#bulk-order" class="mobile-link">Order planner</a>
+      <a href="events.html" class="mobile-link">Bulk &amp; Events</a>
+      <a href="#about" class="mobile-link">Our Story</a>
+      <a href="#campaign" class="mobile-link">Campaign</a>
+      <a href="#dealership" class="mobile-link">Dealership</a>
+      <a href="#faq" class="mobile-link">FAQ</a>
       <a href="#contact" class="mobile-link">Contact</a>
       <a href="#map" class="mobile-link">Location</a>
     </div>
   </nav>
 
-  <!-- ===== HERO SECTION ===== -->
+  <main>
+  <!-- ===== HERO ===== -->
   <section id="home" class="hero">
-    <div class="hero-bg">
-      <div class="water-ripple r1"></div>
-      <div class="water-ripple r2"></div>
-      <div class="water-ripple r3"></div>
-      <div class="particles" id="particles"></div>
-    </div>
-    <div class="hero-content">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-content">
       <div class="hero-text">
-        <p class="hero-badge reveal-up">Premium Packaged Drinking Water</p>
-        <h1 class="hero-title reveal-up">
-          Pure CLARA Water,<br />
-          <span class="script-font">Your Ultimate Hydration Partner</span>
+        <p class="hero-badge">Premium Packaged Drinking Water</p>
+        <h1 class="hero-title">
+          <span class="hero-kicker">Pure CLARA Water</span>
+          Purity you can <span class="script-font">see.</span>
         </h1>
-        <p class="hero-sub reveal-up" id="hero-tagline">Pure CLARA Water — also known as CLARA Water — is premium packaged drinking water by AR Beverages for homes, offices, events and businesses in Gujarat.</p>
-        <div class="hero-buttons reveal-up">
-          <a href="#products" class="btn-primary" id="explore-btn">Explore Products</a>
-          <a href="#about" class="btn-ghost">Our Story</a>
+        <p class="hero-gujarati" lang="gu">શુદ્ધતા, દરેક ટીપે</p>
+        <p class="hero-sub" id="hero-tagline">Pure CLARA Water — also known as CLARA Water — is premium packaged drinking water by AR Beverages for homes, offices, events and businesses in Gujarat.</p>
+        <div class="hero-buttons">
+          <a href="#bulk-order" class="btn-primary" id="explore-btn">Plan an order</a>
+          <a href="#products" class="btn-ghost">Explore products</a>
         </div>
-        <div class="hero-stats reveal-up">
-          <div class="stat"><span class="stat-num" data-target="100">0</span><span>%</span><p>Pure</p></div>
-          <div class="stat-divider"></div>
-          <div class="stat"><span class="stat-num" data-target="0">0</span><span>%</span><p>Additives</p></div>
-          <div class="stat-divider"></div>
-          <div class="stat"><span class="stat-num" data-target="750">0</span><span>ml</span><p>Premium</p></div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num" data-target="7">0</span><p>Stage purification</p></div>
+          <div class="stat"><span class="stat-num" data-target="2">0</span><p>Editions</p></div>
+          <div class="stat"><span class="stat-num" data-target="4">0</span><p>Pack sizes</p></div>
         </div>
       </div>
-      <div class="hero-bottle-wrap">
-        <img
-          src="images/clara-200ml-splash-no-logo.png"
-          alt="Pure CLARA 200 ml packaged drinking water bottle with water splash"
-          class="hero-bottle"
-          id="hero-bottle"
-          width="2160"
-          height="2880"
-          fetchpriority="high"
-        />
+      <div class="hero-visual">
+        <div class="hero-arch">
+          <img
+            src="images/real/green-500ml.jpg"
+            alt="Pure CLARA Green Haven 500 ml bottle on water"
+            class="hero-bottle"
+            id="hero-bottle"
+            width="1200"
+            height="1500"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero-chip chip-ph"><span>pH</span><strong>7.0 – 7.5</strong></div>
+        <div class="hero-chip chip-tds"><span>TDS</span><strong>&lt; 50 ppm</strong></div>
+        <div class="hero-chip chip-bis"><span>Quality</span><strong>BIS Certified</strong></div>
       </div>
     </div>
-    <div class="scroll-indicator">
-      <div class="scroll-line"></div>
-      <span>Scroll</span>
-    </div>
+    <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path class="wave-a" d="M0,64 C240,112 480,16 720,48 C960,80 1200,112 1440,64 L1440,120 L0,120 Z" />
+      <path class="wave-b" d="M0,80 C240,40 480,104 720,80 C960,56 1200,24 1440,72 L1440,120 L0,120 Z" />
+    </svg>
   </section>
 
-  <!-- ===== ABOUT SECTION ===== -->
-  <section id="about" class="about">
+  <!-- ===== MARQUEE ===== -->
+  <div class="marquee" aria-label="Pure CLARA serves">
+    <div class="marquee-track">
+      <span>Homes</span><span>Offices</span><span>Weddings</span><span>Restaurants</span><span>Hotels</span><span>Corporate Events</span><span>Hospitals</span><span>Bulk Orders</span>
+      <span aria-hidden="true">Homes</span><span aria-hidden="true">Offices</span><span aria-hidden="true">Weddings</span><span aria-hidden="true">Restaurants</span><span aria-hidden="true">Hotels</span><span aria-hidden="true">Corporate Events</span><span aria-hidden="true">Hospitals</span><span aria-hidden="true">Bulk Orders</span>
+    </div>
+  </div>
+
+  <!-- ===== PRODUCTS ===== -->
+  <section id="products" class="products">
     <div class="container">
-      <div class="about-grid">
-        <div class="about-image-wrap reveal-left">
-          <img src="images/clara_river_source.png" alt="Clara water purified from direct river source" class="about-img" />
-          <div class="about-badge-float">
-            <div class="float-icon">💧</div>
-            <div>
-              <strong>Direct River Source</strong>
-              <span>Naturally Pure</span>
-            </div>
+      <div class="section-header reveal-up">
+        <p class="section-tag">Our Range</p>
+        <h2 class="section-title">Choose your <span class="script-font">perfect size</span></h2>
+        <p class="section-sub">Two editions — Green Haven and Artist — from a 200 ml bottle for every wedding guest to a 1 litre bottle for the office desk.</p>
+      </div>
+      <div class="products-grid" id="products-grid">
+        <!-- Kept in HTML so product details are available before JavaScript runs. -->
+        <article class="product-card reveal-up">
+          <div class="product-card-img"><img src="images/real/green-500ml.jpg" alt="Pure CLARA Green Haven 500ml packaged drinking water bottle" loading="lazy" /><div class="product-badge">Bestseller</div></div>
+          <div class="product-card-body"><h3>Green Haven 500ml</h3><p class="product-desc">Green Haven Edition | Everyday bottle</p><div class="product-specs"><span class="spec">Volume: 500 ml</span><span class="spec">Edition: Green Haven</span><span class="spec">Source: Narmada foothills</span></div><div class="product-footer"><span class="product-price">₹20</span><a class="product-btn" href="#contact">Enquire now</a></div></div>
+        </article>
+        <article class="product-card reveal-up">
+          <div class="product-card-img"><img src="images/real/green-200ml.jpg" alt="Pure CLARA Green Haven 200ml packaged drinking water bottle" loading="lazy" /><div class="product-badge">Events favourite</div></div>
+          <div class="product-card-body"><h3>Green Haven 200ml</h3><p class="product-desc">Green Haven Edition | Pocket size</p><div class="product-specs"><span class="spec">Volume: 200 ml</span><span class="spec">Edition: Green Haven</span><span class="spec">Source: Narmada foothills</span></div><div class="product-footer"><span class="product-price">₹10</span><a class="product-btn" href="#contact">Enquire now</a></div></div>
+        </article>
+        <article class="product-card reveal-up">
+          <div class="product-card-img"><img src="images/real/tennis-1l.jpg" alt="Pure CLARA Green Haven 1 Litre packaged drinking water bottle" loading="lazy" /><div class="product-badge">Family size</div></div>
+          <div class="product-card-body"><h3>Green Haven 1 Litre</h3><p class="product-desc">Green Haven Edition | Big bottle</p><div class="product-specs"><span class="spec">Volume: 1 Litre</span><span class="spec">Edition: Green Haven</span><span class="spec">Source: Narmada foothills</span></div><div class="product-footer"><span class="product-price">₹30</span><a class="product-btn" href="#contact">Enquire now</a></div></div>
+        </article>
+        <article class="product-card reveal-up">
+          <div class="product-card-img"><img src="images/real/artist-700ml.jpg" alt="Pure CLARA Artist Edition 700ml packaged drinking water bottle" loading="lazy" /><div class="product-badge">Artist Edition</div></div>
+          <div class="product-card-body"><h3>Artist Edition 700ml</h3><p class="product-desc">Artist Edition | Signature bottle</p><div class="product-specs"><span class="spec">Volume: 700 ml</span><span class="spec">Edition: Artist</span><span class="spec">Source: Narmada foothills</span></div><div class="product-footer"><span class="product-price">₹25</span><a class="product-btn" href="#contact">Enquire now</a></div></div>
+        </article>
+        <article class="product-card reveal-up">
+          <div class="product-card-img"><img src="images/real/artist-200ml.jpg" alt="Pure CLARA Artist Edition 200ml packaged drinking water bottle" loading="lazy" /><div class="product-badge">Artist Edition</div></div>
+          <div class="product-card-body"><h3>Artist Edition 200ml</h3><p class="product-desc">Artist Edition | Pocket size</p><div class="product-specs"><span class="spec">Volume: 200 ml</span><span class="spec">Edition: Artist</span><span class="spec">Source: Narmada foothills</span></div><div class="product-footer"><span class="product-price">₹10</span><a class="product-btn" href="#contact">Enquire now</a></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PURIFICATION JOURNEY ===== -->
+  <section id="purity" class="purity">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <p class="section-tag">The 7-Stage Journey</p>
+        <h2 class="section-title">From source to seal, <span class="script-font">in seven steps</span></h2>
+        <p class="section-sub">Every Pure CLARA bottle passes through seven purification and quality stages before it reaches you.</p>
+      </div>
+      <ol class="purity-steps" id="purity-steps">
+        <li class="purity-step"><span class="step-num">01</span><h3>Source intake</h3><p>Raw water is drawn and settled so heavy sediment separates naturally.</p></li>
+        <li class="purity-step"><span class="step-num">02</span><h3>Sand filtration</h3><p>Pressure sand filters capture suspended particles and turbidity.</p></li>
+        <li class="purity-step"><span class="step-num">03</span><h3>Activated carbon</h3><p>Carbon beds absorb odour, colour and chlorine for a clean taste.</p></li>
+        <li class="purity-step"><span class="step-num">04</span><h3>Micron filters</h3><p>Fine cartridges remove particles down to a few microns.</p></li>
+        <li class="purity-step"><span class="step-num">05</span><h3>Reverse osmosis</h3><p>RO membranes bring dissolved solids down to a light, balanced TDS.</p></li>
+        <li class="purity-step"><span class="step-num">06</span><h3>UV sterilisation</h3><p>Ultraviolet light neutralises bacteria and microorganisms.</p></li>
+        <li class="purity-step"><span class="step-num">07</span><h3>Ozonation &amp; sealing</h3><p>Ozone-treated water is filled and sealed in hygienic bottles.</p></li>
+      </ol>
+      <div class="purity-meter" aria-hidden="true"><div class="purity-meter-fill" id="purity-meter-fill"></div></div>
+      <div class="quality-strip reveal-up">
+        <div><strong>7.0 – 7.5</strong><span>pH level</span></div>
+        <div><strong>&lt; 50 ppm</strong><span>TDS</span></div>
+        <div><strong>BIS</strong><span>Certified quality</span></div>
+        <div><strong>Narmada</strong><span>Foothills source</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BULK ORDER CALCULATOR ===== -->
+  <section id="bulk-order" class="bulk">
+    <div class="container bulk-grid">
+      <div class="bulk-intro reveal-left">
+        <p class="section-tag">Bulk &amp; Events</p>
+        <h2 class="section-title">Plan your order <span class="script-font">in seconds</span></h2>
+        <p class="section-sub">Weddings, conferences, offices or a hotel restock: pick a size and quantity, see an estimate, and send it to us on WhatsApp in one tap.</p>
+        <ul class="bulk-points">
+          <li>Same quality in every bottle, from 100 to 10,000</li>
+          <li>Delivery across Gujarat</li>
+          <li>Special pricing for large and repeat orders</li>
+        </ul>
+        <a href="events.html" class="bulk-more">Weddings, events &amp; custom-label bottles <span>→</span></a>
+      </div>
+      <form class="calc-card reveal-right" id="bulk-calc" novalidate>
+        <fieldset class="calc-field">
+          <legend>1. Choose a size</legend>
+          <div class="calc-sizes" id="calc-sizes" role="radiogroup"></div>
+        </fieldset>
+        <div class="calc-field">
+          <label for="calc-qty">2. Quantity</label>
+          <div class="calc-qty-row">
+            <button type="button" class="qty-btn" data-qty-step="-50" aria-label="Decrease quantity">−</button>
+            <input type="number" id="calc-qty" min="1" max="100000" step="1" value="250" inputmode="numeric" />
+            <button type="button" class="qty-btn" data-qty-step="50" aria-label="Increase quantity">+</button>
+          </div>
+          <div class="calc-presets">
+            <button type="button" data-qty="100">100</button>
+            <button type="button" data-qty="250">250</button>
+            <button type="button" data-qty="500">500</button>
+            <button type="button" data-qty="1000">1,000</button>
           </div>
         </div>
-        <div class="about-text reveal-right">
-          <p class="section-tag">Our Story</p>
-          <h2 class="section-title">Purified By<br /><span class="script-font">Direct River</span></h2>
-          <p class="about-desc" id="about-description">Pure CLARA is born from nature's finest water sources — pristine rivers untouched by industrial pollution. Every drop undergoes our 7-stage purification process, ensuring you receive water in its most natural and pure form.</p>
-          <div class="about-features">
-            <div class="feature-item"><div class="feat-icon">🌊</div><div><strong>River Sourced</strong><p>Directly from pristine mountain rivers</p></div></div>
-            <div class="feature-item"><div class="feat-icon">🔬</div><div><strong>7-Stage Purification</strong><p>Advanced filtration technology</p></div></div>
-            <div class="feature-item"><div class="feat-icon">✅</div><div><strong>BIS Certified</strong><p>Government quality approved</p></div></div>
-          </div>
-          <a href="#products" class="btn-primary mt-2">View Products</a>
+        <div class="calc-field">
+          <label for="calc-occasion">3. Occasion</label>
+          <select id="calc-occasion" class="calc-select">
+            <option>Wedding / Function</option>
+            <option>Corporate event</option>
+            <option>Office supply</option>
+            <option>Restaurant / Hotel</option>
+            <option>Home</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="calc-result" aria-live="polite">
+          <span class="calc-result-label">Estimated total</span>
+          <strong id="calc-total">₹0</strong>
+          <span class="calc-result-detail" id="calc-detail"></span>
+        </div>
+        <div class="calc-actions">
+          <a class="btn-primary calc-wa" id="calc-whatsapp" href="#" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
+          <button type="button" class="btn-ghost" id="calc-inquiry">Send as inquiry</button>
+        </div>
+        <p class="calc-note">Estimate at list price. Final price and delivery are confirmed by our team.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="about">
+    <div class="container about-grid">
+      <div class="about-image-wrap reveal-left">
+        <img src="images/clara_river_source.jpg" alt="Clara water purified from direct river source" class="about-img" loading="lazy" />
+        <div class="about-badge-float">
+          <div class="float-icon">💧</div>
+          <div><strong>Narmada Foothills</strong><span>Rivulet water source</span></div>
+        </div>
+      </div>
+      <div class="about-text reveal-right">
+        <p class="section-tag">Our Story</p>
+        <h2 class="section-title">Purified by <span class="script-font">direct river</span></h2>
+        <p class="about-desc" id="about-description">Pure CLARA Water, also known as CLARA Water, is rivulet water from the Narmada foothills. Every drop goes through our 7-stage purification process and is bottled with minerals, so you receive water that is clean, balanced and refreshing.</p>
+        <p class="about-brand"><strong>Pure CLARA</strong> is the packaged drinking water brand from AR Beverages. Customers also know us as <strong>Pure CLARA Water</strong> and <strong>CLARA Water</strong> — for homes, offices, events, restaurants and bulk orders across Gujarat.</p>
+        <div class="about-features">
+          <div class="feature-item"><div class="feat-icon">🏞️</div><div><strong>Narmada foothills</strong><p>Rivulet water, bottled with minerals</p></div></div>
+          <div class="feature-item"><div class="feat-icon">🔬</div><div><strong>7-stage purification</strong><p>Advanced filtration technology</p></div></div>
+          <div class="feature-item"><div class="feat-icon">✅</div><div><strong>BIS certified</strong><p>Government quality approved</p></div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== BRAND IDENTITY / SEARCH CLARITY SECTION ===== -->
-  <section id="clara-water" class="brand-identity">
-    <div class="container brand-identity-grid">
-      <div class="reveal-left">
-        <p class="section-tag">Our Brand</p>
-        <h2 class="section-title">Pure CLARA Water,<br /><span class="script-font">Simply CLARA Water</span></h2>
+  <!-- ===== WHY CLARA ===== -->
+  <section id="why-clara" class="why-clara">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <p class="section-tag">Why Choose Us</p>
+        <h2 class="section-title">The CLARA <span class="script-font">difference</span></h2>
       </div>
-      <div class="brand-identity-copy reveal-right">
-        <p><strong>Pure CLARA</strong> is the packaged drinking water brand from AR Beverages. Customers also know us as <strong>Pure CLARA Water</strong> and <strong>CLARA Water</strong>.</p>
-        <p>We provide quality packaged drinking water for everyday pure water needs, including homes, offices, events, restaurants and bulk orders across Gujarat.</p>
-        <a href="#contact" class="text-link">Order Pure CLARA Water <span>→</span></a>
+      <div class="benefits-grid" id="benefits-grid">
+        <!-- Benefits injected via JS -->
       </div>
     </div>
   </section>
 
-  <!-- ===== CAMPAIGN SECTION ===== -->
+  <!-- ===== CAMPAIGN ===== -->
   <section id="campaign" class="campaign">
     <div class="container">
       <div class="section-header reveal-up">
@@ -288,40 +400,27 @@
 
       <div class="player-wrapper reveal-scale">
         <div class="custom-video-player" id="campaign-player">
-          
-          <!-- Canvas for real-time graphics animation -->
           <canvas id="campaign-canvas" width="1280" height="720"></canvas>
-
-          <!-- Poster image cover -->
-          <div class="player-poster" id="player-poster" style="background-image: url('images/clara_video_poster.png');">
+          <div class="player-poster" id="player-poster" style="background-image: url('images/clara_video_poster.jpg');">
             <button class="center-play-btn" id="center-play-btn" aria-label="Play Campaign Video">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
             </button>
             <div class="poster-title" id="poster-title-text">Pure CLARA - Feel The Purity</div>
           </div>
-
-          <!-- Video Controls Overlay -->
           <div class="player-controls" id="player-controls">
-            <!-- Progress Bar / Seek Slider -->
             <div class="control-row seek-row">
               <input type="range" class="seek-bar" id="seek-bar" min="0" max="24" step="0.05" value="0" aria-label="Seek time" />
               <div class="seek-progress" id="seek-progress"></div>
             </div>
-            
             <div class="control-row button-row">
               <div class="controls-left">
-                <!-- Play / Pause -->
                 <button class="control-btn" id="play-pause-btn" aria-label="Play">
                   <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                   <svg class="pause-icon hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
                 </button>
-
-                <!-- Time Counter -->
                 <span class="time-display" id="time-display">0:00 / 0:24</span>
               </div>
-
               <div class="controls-right">
-                <!-- Volume / Mute -->
                 <div class="volume-container">
                   <button class="control-btn" id="mute-btn" aria-label="Mute">
                     <svg class="volume-up-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
@@ -329,8 +428,6 @@
                   </button>
                   <input type="range" class="volume-slider" id="volume-slider" min="0" max="1" step="0.05" value="0.8" aria-label="Volume slider" />
                 </div>
-
-                <!-- Fullscreen -->
                 <button class="control-btn" id="fullscreen-btn" aria-label="Toggle Fullscreen">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
                 </button>
@@ -342,82 +439,40 @@
     </div>
   </section>
 
-  <!-- ===== PRODUCTS SECTION ===== -->
-  <section id="products" class="products">
-    <div class="container">
-      <div class="section-header reveal-up">
-        <p class="section-tag">Our Range</p>
-        <h2 class="section-title">Choose Your <span class="script-font">Perfect Size</span></h2>
-        <p class="section-sub">Available in multiple sizes to suit every lifestyle and occasion</p>
-      </div>
-      <div class="products-grid" id="products-grid">
-        <!-- Kept in HTML so product details are available before JavaScript runs. -->
-        <article class="product-card reveal-up">
-          <div class="product-card-img"><img src="images/clara_real_bottle.png" alt="Pure CLARA 750 ml packaged drinking water bottle" loading="lazy" /><div class="product-badge">Bestseller</div></div>
-          <div class="product-card-body"><h3>Pure CLARA 750 ml</h3><p class="product-desc">Non-carbonated packaged drinking water</p><div class="product-specs"><span class="spec">Volume: 750 ml</span><span class="spec">Type: Non-Carbonated</span><span class="spec">Certification: BIS Certified</span></div><div class="product-footer"><span class="product-price">₹20</span><a class="product-btn" href="#contact">Enquire now</a></div></div>
-        </article>
-        <article class="product-card reveal-up">
-          <div class="product-card-img"><img src="images/clara_products_lineup.png" alt="Pure CLARA 200 ml packaged drinking water bottle" loading="lazy" /><div class="product-badge">Popular</div></div>
-          <div class="product-card-body"><h3>Pure CLARA 200 ml</h3><p class="product-desc">Compact packaged drinking water for events and travel</p><div class="product-specs"><span class="spec">Volume: 200 ml</span><span class="spec">Type: Non-Carbonated</span><span class="spec">Certification: BIS Certified</span></div><div class="product-footer"><span class="product-price">₹10</span><a class="product-btn" href="#contact">Enquire now</a></div></div>
-        </article>
-        <article class="product-card reveal-up">
-          <div class="product-card-img"><img src="images/clara_products_lineup.png" alt="Pure CLARA 1 litre packaged drinking water bottle" loading="lazy" /><div class="product-badge">Value Pack</div></div>
-          <div class="product-card-body"><h3>Pure CLARA 1 Litre</h3><p class="product-desc">Family-size non-carbonated packaged drinking water</p><div class="product-specs"><span class="spec">Volume: 1 Litre</span><span class="spec">Type: Non-Carbonated</span><span class="spec">Certification: BIS Certified</span></div><div class="product-footer"><span class="product-price">₹30</span><a class="product-btn" href="#contact">Enquire now</a></div></div>
-        </article>
-        <article class="product-card reveal-up">
-          <div class="product-card-img"><img src="images/clara_products_lineup.png" alt="Pure CLARA 20 litre packaged drinking water jar" loading="lazy" /><div class="product-badge">Bulk</div></div>
-          <div class="product-card-body"><h3>Pure CLARA 20L Jar</h3><p class="product-desc">Packaged drinking water jar for home and office use</p><div class="product-specs"><span class="spec">Volume: 20 Litres</span><span class="spec">Type: Non-Carbonated</span><span class="spec">Certification: BIS Certified</span></div><div class="product-footer"><span class="product-price">₹60</span><a class="product-btn" href="#contact">Enquire now</a></div></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== WHY CLARA SECTION ===== -->
-  <section id="why-clara" class="why-clara">
-    <div class="container">
-      <div class="section-header reveal-up">
-        <p class="section-tag">Why Choose Us</p>
-        <h2 class="section-title">The Clara <span class="script-font">Difference</span></h2>
-      </div>
-      <div class="benefits-grid" id="benefits-grid">
-        <!-- Benefits injected via JS -->
-      </div>
-    </div>
-    <div class="why-bg-text">PURITY</div>
-  </section>
-  <!-- ===== AR BEVERAGES SECTION ===== -->
-  <section id="ar-beverages" class="ar-beverages">
-    <div class="container">
-      <div class="ar-grid">
-        <div class="ar-logo-wrap reveal-left">
-          <div class="ar-logo-box">
-            <img src="images/arlogo.png" alt="AR BEVERAGES Logo" class="ar-logo-img" />
-          </div>
-        </div>
-        
-        <div class="ar-content reveal-right">
-          <p class="section-tag" id="ar-badge">Parent Venture</p>
-          <h2 class="section-title" id="ar-title">AR <span class="script-font">BEVERAGES</span></h2>
-          <p class="ar-slogan" id="ar-slogan-text">Believe In Purity</p>
-          <p class="ar-desc" id="ar-desc-text">AR Beverages is our parent venture, founded on the principle of delivering the highest quality beverages. As the driving force behind Pure CLARA, AR Beverages oversees all sourcing, filtration operations, and quality standards to guarantee health and wellness in every sip.</p>
-          <div class="ar-features">
-            <div class="ar-feat-item">🛡️ <strong>Absolute Quality</strong><span>Standardized mineral and pH regulation</span></div>
-            <div class="ar-feat-item">🌿 <strong>Nature Sourced</strong><span>Focusing on natural purity and eco-friendly packaging</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== GALLERY / BANNER SECTION ===== -->
+  <!-- ===== GALLERY ===== -->
   <section id="gallery" class="gallery">
-    <div class="gallery-strip" id="gallery-strip">
-      <!-- Gallery slides injected via JS -->
+    <div class="container">
+      <div class="gallery-head">
+        <div class="reveal-left">
+          <p class="section-tag">Gallery</p>
+          <h2 class="section-title">Moments of <span class="script-font">purity</span></h2>
+        </div>
+        <p class="section-sub reveal-right">From the river source to your table — a closer look at Pure CLARA.</p>
+      </div>
+      <div class="gallery-grid" id="gallery-strip">
+        <!-- Gallery cards injected via JS -->
+      </div>
     </div>
-    <div class="gallery-controls">
-      <button class="gal-btn" id="gal-prev" aria-label="Previous">&#8592;</button>
-      <div class="gal-dots" id="gal-dots"></div>
-      <button class="gal-btn" id="gal-next" aria-label="Next">&#8594;</button>
+  </section>
+
+  <!-- ===== AR BEVERAGES ===== -->
+  <section id="ar-beverages" class="ar-beverages">
+    <div class="container ar-grid">
+      <div class="ar-logo-wrap reveal-left">
+        <div class="ar-logo-box">
+          <img src="images/arlogo-sm.png" alt="AR BEVERAGES Logo" class="ar-logo-img" loading="lazy" />
+        </div>
+      </div>
+      <div class="ar-content reveal-right">
+        <p class="section-tag" id="ar-badge">Parent Venture</p>
+        <h2 class="section-title" id="ar-title">AR <span class="script-font">BEVERAGES</span></h2>
+        <p class="ar-slogan" id="ar-slogan-text">Believe In Purity</p>
+        <p class="ar-desc" id="ar-desc-text">AR Beverages is our parent venture, founded on the principle of delivering the highest quality beverages. As the driving force behind Pure CLARA, AR Beverages oversees all sourcing, filtration operations, and quality standards to guarantee health and wellness in every sip.</p>
+        <div class="ar-features">
+          <div class="ar-feat-item"><strong>🛡️ Absolute quality</strong><span>Standardised mineral and pH regulation</span></div>
+          <div class="ar-feat-item"><strong>🌿 Nature sourced</strong><span>Natural purity and eco-friendly packaging</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -426,7 +481,7 @@
     <div class="container">
       <div class="section-header reveal-up">
         <p class="section-tag">What People Say</p>
-        <h2 class="section-title">Customer <span class="script-font">Reviews</span></h2>
+        <h2 class="section-title">Customer <span class="script-font">reviews</span></h2>
       </div>
       <div id="google-review-summary" class="google-review-summary" hidden aria-live="polite">
         <span class="gmp-attribution">Google Maps</span>
@@ -436,7 +491,6 @@
       </div>
       <p id="google-review-notice" class="google-review-notice" hidden>Reviews from Google Maps are ordered by relevance. Google reviews are subject to <a href="https://support.google.com/contributionpolicy/answer/7400114" target="_blank" rel="noopener noreferrer">Google’s review policy</a>.</p>
       <div class="testimonials-wrap" id="testimonials-wrap">
-        <!-- These reviews are visible in the initial HTML as well as after JavaScript loads. -->
         <article class="testimonial-card reveal-up"><div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div><p class="testi-text">“Clara water has become part of my daily routine. The purity is exceptional — you can taste the difference compared to other brands.”</p><div class="testi-author"><div class="testi-avatar">R</div><div><div class="testi-name">Rahul M.</div><div class="testi-role">Fitness Trainer</div></div></div></article>
         <article class="testimonial-card reveal-up"><div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div><p class="testi-text">“We switched all our tables to Clara bottles. Our customers love it and always ask about the brand. Highly recommend for businesses.”</p><div class="testi-author"><div class="testi-avatar">P</div><div><div class="testi-name">Priya S.</div><div class="testi-role">Restaurant Owner</div></div></div></article>
         <article class="testimonial-card reveal-up"><div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div><p class="testi-text">“Bulk ordered 200ml bottles for our corporate event. Perfect packaging, on-time delivery, and everyone appreciated the quality.”</p><div class="testi-author"><div class="testi-avatar">J</div><div><div class="testi-name">Jatin P.</div><div class="testi-role">Event Organizer</div></div></div></article>
@@ -448,12 +502,27 @@
     </div>
   </section>
 
-  <!-- ===== FAQ SECTION ===== -->
+  <!-- ===== DEALERSHIP ===== -->
+  <section id="dealership" class="dealership">
+    <div class="container deal-content reveal-up">
+      <p class="section-tag light">Business Opportunity</p>
+      <h2 class="deal-title">Become a CLARA <span class="script-font">dealer</span></h2>
+      <p class="deal-sub" id="dealer-text">Join our growing network of dealerships. A simple way to boost your health business. For dealership inquiry, contact us today.</p>
+      <div class="deal-info" id="dealer-contact-display">
+        <div class="deal-card"><span>📞</span><strong>Call us</strong><a href="tel:9662550051" id="dealer-phone-link">9662550051</a></div>
+        <div class="deal-card"><span>📧</span><strong>Email us</strong><a href="mailto:info@pureclarawater.com" id="dealer-email-link">info@pureclarawater.com</a></div>
+        <div class="deal-card"><span>📸</span><strong>Instagram</strong><a href="https://instagram.com/purewater_clara" target="_blank" rel="noopener noreferrer" id="social-instagram">@purewater_clara</a></div>
+      </div>
+      <a href="#contact" class="btn-light">Apply for dealership</a>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
   <section id="faq" class="faq">
     <div class="container faq-container">
       <div class="section-header reveal-up">
         <p class="section-tag">Pure CLARA Help</p>
-        <h2 class="section-title">Frequently Asked <span class="script-font">Questions</span></h2>
+        <h2 class="section-title">Frequently asked <span class="script-font">questions</span></h2>
       </div>
       <div class="faq-list">
         <details class="faq-item">
@@ -466,11 +535,11 @@
         </details>
         <details class="faq-item">
           <summary>Which Pure CLARA bottle sizes are available?</summary>
-          <p>The current range includes 200 ml, 750 ml, 1 litre and 20 litre packaged drinking-water options. Contact us to confirm availability for your order.</p>
+          <p>The Green Haven Edition comes in 200 ml, 500 ml and 1 litre bottles, and the Artist Edition in 200 ml and 700 ml. Contact us to confirm availability for your order.</p>
         </details>
         <details class="faq-item">
           <summary>Can I place a bulk or dealership enquiry?</summary>
-          <p>Yes. Use the contact form or call us for bulk orders, events, offices, restaurants and dealership enquiries in Gujarat.</p>
+          <p>Yes. Use the bulk order planner, the contact form or call us for bulk orders, events, offices, restaurants and dealership enquiries in Gujarat.</p>
         </details>
         <details class="faq-item">
           <summary>Where can I order Pure CLARA Water?</summary>
@@ -480,125 +549,86 @@
     </div>
   </section>
 
-  <!-- ===== DEALERSHIP SECTION ===== -->
-  <section id="dealership" class="dealership">
-    <div class="deal-bg"></div>
-    <div class="container">
-      <div class="deal-content reveal-up">
-        <p class="section-tag light">Business Opportunity</p>
-        <h2 class="deal-title">Become a Clara <span class="script-font">Dealer</span></h2>
-        <p class="deal-sub" id="dealer-text">Join our growing network of dealerships. A simple way to boost your health business. For dealership inquiry, contact us today.</p>
-        <div class="deal-info" id="dealer-contact-display">
-          <div class="deal-card"><span>📞</span><strong>Call Us</strong><a href="tel:9662550051" id="dealer-phone-link">9662550051</a></div>
-          <div class="deal-card"><span>📧</span><strong>Email Us</strong><a href="mailto:info@pureclarawater.com" id="dealer-email-link">info@pureclarawater.com</a></div>
-          <div class="deal-card"><span>📸</span><strong>Instagram</strong><a href="https://instagram.com/purewater_clara" target="_blank" id="social-instagram">@purewater_clara</a></div>
-        </div>
-        <a href="#contact" class="btn-primary mt-2">Get In Touch</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CONTACT SECTION ===== -->
+  <!-- ===== CONTACT ===== -->
   <section id="contact" class="contact">
-    <div class="container">
-      <div class="contact-grid">
-        <div class="contact-info reveal-left">
-          <p class="section-tag">Get In Touch</p>
-          <h2 class="section-title">Contact <span class="script-font">Clara</span></h2>
-          <div class="contact-items" id="contact-items">
-            <div class="contact-item"><div class="ci-icon">📞</div><div><strong>Phone</strong><span id="contact-phone">+91 96625 50051</span></div></div>
-            <div class="contact-item"><div class="ci-icon">📧</div><div><strong>Email</strong><span id="contact-email">info@pureclarawater.com</span></div></div>
-            <div class="contact-item"><div class="ci-icon">📍</div><div><strong>Address</strong><span id="contact-address">Huka Gam, Huka, Gujarat 382330</span></div></div>
-          </div>
-          <div class="social-links">
-            <a href="https://instagram.com/purewater_clara" target="_blank" class="social-btn insta" id="social-insta-btn" aria-label="Instagram">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            </a>
-            <a href="https://wa.me/919662550051" target="_blank" class="social-btn whatsapp" id="social-wa-btn" aria-label="WhatsApp">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-            </a>
-          </div>
+    <div class="container contact-grid">
+      <div class="contact-info reveal-left">
+        <p class="section-tag">Get In Touch</p>
+        <h2 class="section-title">Let’s talk <span class="script-font">water</span></h2>
+        <p class="section-sub">Tell us what you need and our team will call you back, usually the same working day.</p>
+        <div class="contact-items" id="contact-items">
+          <div class="contact-item"><div class="ci-icon">📞</div><div><strong>Phone</strong><span id="contact-phone">+91 96625 50051 · +91 78747 20676</span></div></div>
+          <div class="contact-item"><div class="ci-icon">📧</div><div><strong>Email</strong><span id="contact-email">info@pureclarawater.com</span></div></div>
+          <div class="contact-item"><div class="ci-icon">📍</div><div><strong>Address</strong><span id="contact-address">Huka Gam, Huka, Gujarat 382330</span></div></div>
         </div>
-        <div class="contact-form-wrap reveal-right">
-          <form class="contact-form" id="contact-form" novalidate>
-            <h3>Send Us a Message</h3>
+        <div class="social-links">
+          <a href="https://instagram.com/purewater_clara" target="_blank" rel="noopener noreferrer" class="social-btn insta" id="social-insta-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://wa.me/919662550051" target="_blank" rel="noopener noreferrer" class="social-btn whatsapp" id="social-wa-btn" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="contact-form-wrap reveal-right">
+        <form class="contact-form" id="contact-form" novalidate>
+          <h3>Send us a message</h3>
+          <div class="form-group">
+            <input type="text" id="form-name" name="name" class="form-input" placeholder="Your Name" autocomplete="name" required />
+            <label for="form-name">Your Name</label>
+          </div>
+          <div class="form-row">
             <div class="form-group">
-              <input type="text" id="form-name" name="name" class="form-input" placeholder="Your Name" required />
-              <label for="form-name">Your Name</label>
-            </div>
-            <div class="form-group">
-              <input type="tel" id="form-phone" name="phone" class="form-input" placeholder="Phone Number" required />
+              <input type="tel" id="form-phone" name="phone" class="form-input" placeholder="Phone Number" autocomplete="tel" required />
               <label for="form-phone">Phone Number</label>
             </div>
             <div class="form-group">
-              <input type="email" id="form-email" name="email" class="form-input" placeholder="Email Address" required />
+              <input type="email" id="form-email" name="email" class="form-input" placeholder="Email Address" autocomplete="email" required />
               <label for="form-email">Email Address</label>
             </div>
-            <div class="form-group">
-              <select id="form-inquiry" name="subject" class="form-input form-select" required>
-                <option value="">Inquiry Type</option>
-                <option value="dealership">Dealership Inquiry</option>
-                <option value="bulk">Bulk Order</option>
-                <option value="general">General Query</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <textarea id="form-message" name="message" class="form-input form-textarea" placeholder="Your Message" rows="4"></textarea>
-              <label for="form-message">Your Message</label>
-            </div>
-            <button type="submit" class="btn-primary full-width" id="form-submit">Send Message</button>
-            <div class="form-success" id="form-success">✅ Thank you! We'll contact you soon.</div>
-          </form>
-        </div>
+          </div>
+          <div class="form-group">
+            <select id="form-inquiry" name="subject" class="form-input form-select" required>
+              <option value="">Inquiry Type</option>
+              <option value="dealership">Dealership Inquiry</option>
+              <option value="bulk">Bulk Order</option>
+              <option value="general">General Query</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <textarea id="form-message" name="message" class="form-input form-textarea" placeholder="Your Message" rows="4"></textarea>
+            <label for="form-message">Your Message</label>
+          </div>
+          <div class="form-honeypot" aria-hidden="true">
+            <label for="form-website">Website</label>
+            <input type="text" id="form-website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+          <button type="submit" class="btn-primary full-width" id="form-submit">Send Message</button>
+          <div class="form-success" id="form-success" role="status">✅ Thank you! We'll contact you soon.</div>
+          <div class="form-failure" id="form-failure" role="alert">
+            ⚠️ Your message could not be sent right now.
+            <a id="form-failure-whatsapp" href="https://wa.me/919662550051" target="_blank" rel="noopener noreferrer">Send it on WhatsApp instead</a>
+            or call <a id="form-failure-phone" href="tel:+919662550051">+91 96625 50051</a>.
+          </div>
+        </form>
       </div>
     </div>
   </section>
 
-  <!-- ===== MAP SECTION ===== -->
-  <section id="map" class="map-section reveal-up">
+  <!-- ===== MAP ===== -->
+  <section id="map" class="map-section">
     <div class="container">
-      <div class="section-header reveal-up">
-        <p class="section-tag">Our Location</p>
-        <h2 class="section-title">Visit Our <span class="script-font">Factory</span></h2>
-        <p class="section-sub" id="map-section-sub">Locate our state-of-the-art purification plant in Gujarat, India.</p>
-      </div>
       <div class="map-split-container reveal-scale">
         <div class="map-info-pane">
-          <div class="map-pane-header">
-            <div class="map-pane-icon">📍</div>
-            <h3 id="map-pane-title">Pure CLARA Factory</h3>
-          </div>
+          <p class="section-tag">Our Location</p>
+          <h3 id="map-pane-title">Pure CLARA Factory</h3>
           <div class="map-details-list">
-            <div class="map-detail-item">
-              <span class="mdi-icon">🏢</span>
-              <div>
-                <strong>Address</strong>
-                <span id="map-pane-address">AR Beverages, Gujarat, India</span>
-              </div>
-            </div>
-            <div class="map-detail-item">
-              <span class="mdi-icon">📞</span>
-              <div>
-                <strong>Phone</strong>
-                <span id="map-pane-phone">+91 96625 50051</span>
-              </div>
-            </div>
-            <div class="map-detail-item">
-              <span class="mdi-icon">📧</span>
-              <div>
-                <strong>Email</strong>
-                <span id="map-pane-email">info@pureclarawater.com</span>
-              </div>
-            </div>
-            <div class="map-detail-item">
-              <span class="mdi-icon">🕒</span>
-              <div>
-                <strong>Operating Hours</strong>
-                <span id="map-pane-timings">Mon - Sat: 9:00 AM - 6:00 PM</span>
-              </div>
-            </div>
+            <div class="map-detail-item"><span class="mdi-icon">🏢</span><div><strong>Address</strong><span id="map-pane-address">AR Beverages, Gujarat, India</span></div></div>
+            <div class="map-detail-item"><span class="mdi-icon">📞</span><div><strong>Phone</strong><span id="map-pane-phone">+91 96625 50051</span></div></div>
+            <div class="map-detail-item"><span class="mdi-icon">📧</span><div><strong>Email</strong><span id="map-pane-email">info@pureclarawater.com</span></div></div>
+            <div class="map-detail-item"><span class="mdi-icon">🕒</span><div><strong>Operating hours</strong><span id="map-pane-timings">Mon - Sat: 9:00 AM - 6:00 PM</span></div></div>
           </div>
-          <a href="#" id="map-pane-directions-btn" target="_blank" class="btn-primary">Get Directions ↗</a>
+          <a href="#" id="map-pane-directions-btn" target="_blank" rel="noopener noreferrer" class="btn-primary">Get directions ↗</a>
         </div>
         <div class="map-view-pane">
           <div id="map-container" class="map-container"></div>
@@ -606,10 +636,15 @@
       </div>
     </div>
   </section>
+  </main>
 
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="container">
+      <div class="footer-hero">
+        <p class="footer-big">Feel the <span class="script-font">purity.</span></p>
+        <a href="#bulk-order" class="btn-light">Plan an order</a>
+      </div>
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="footer-logo">
@@ -617,39 +652,38 @@
             <span class="logo-clara">CLARA</span>
             <span class="logo-tm">™</span>
           </div>
-          <p class="footer-venture-tag" style="font-size:0.75rem;color:var(--text-secondary);margin:-0.5rem 0 1rem;letter-spacing:0.05em;">a venture by <a href="#ar-beverages" class="venture-link" style="color:var(--blue-light);font-weight:600;text-decoration:underline;">AR BEVERAGES</a></p>
-          <p id="footer-desc">Your Ultimate Hydration Partner. Pure water from pristine river sources, delivered with care.</p>
-          <p class="footer-social-label">Follow Us</p>
+          <p class="footer-venture-tag">a venture by <a href="#ar-beverages" class="venture-link">AR BEVERAGES</a></p>
+          <p id="footer-desc">Your Ultimate Hydration Partner. Rivulet water from the Narmada foothills, delivered with care.</p>
           <div class="footer-social">
-            <a href="https://instagram.com/purewater_clara" target="_blank" id="footer-instagram">@purewater_clara</a>
+            <a href="https://instagram.com/purewater_clara" target="_blank" rel="noopener noreferrer" id="footer-instagram">@purewater_clara</a>
           </div>
         </div>
         <div class="footer-links">
-          <h4>Quick Links</h4>
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
+          <h4>Explore</h4>
           <a href="#products">Products</a>
-          <a href="#why-clara">Why Clara</a>
-          <a href="#contact">Contact</a>
+          <a href="#purity">7-Stage Purity</a>
+          <a href="events.html">Bulk &amp; Events</a>
+          <a href="#about">Our Story</a>
+          <a href="#faq">FAQ</a>
         </div>
         <div class="footer-links">
-          <h4>Products</h4>
-          <a href="#products">200ml Bottle</a>
-          <a href="#products">500ml Bottle</a>
-          <a href="#products">750ml Bottle</a>
-          <a href="#products">1000ml Bottle</a>
-          <a href="#products">20L Jar</a>
+          <h4>Range</h4>
+          <a href="#products">Green Haven 200 ml</a>
+          <a href="#products">Green Haven 500 ml</a>
+          <a href="#products">Green Haven 1 Litre</a>
+          <a href="#products">Artist Edition 700 ml</a>
+          <a href="#products">Artist Edition 200 ml</a>
         </div>
         <div class="footer-links">
           <h4>Contact</h4>
-          <span id="footer-phone">+91 96625 50051</span>
+          <span id="footer-phone">+91 96625 50051 · +91 78747 20676</span>
           <span id="footer-email">info@pureclarawater.com</span>
           <span id="footer-address">Huka Gam, Huka, Gujarat 382330</span>
         </div>
       </div>
       <div class="footer-bottom">
         <p id="footer-copyright">© 2026 PureLuxurious Water – Pure CLARA by AR Beverages. All Rights Reserved. | Premium Non-Carbonated Packaged Drinking Water | Gujarat, India</p>
-        <p class="footer-tagline">@purewater_clara | pureluxuriouswater.com</p>
+        <p class="footer-tagline">@purewater_clara · pureluxuriouswater.com</p>
       </div>
     </div>
   </footer>
@@ -658,9 +692,7 @@
   <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-label="Product Details">
     <div class="modal-box" id="modal-box">
       <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
-      <div class="modal-content" id="modal-content">
-        <!-- Injected dynamically -->
-      </div>
+      <div class="modal-content" id="modal-content"></div>
     </div>
   </div>
 
@@ -681,11 +713,13 @@
     </section>
   </div>
 
-  <!-- ===== SCROLL TO TOP ===== -->
-  <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">↑</button>
+  <!-- ===== FLOATING WHATSAPP ===== -->
+  <a class="wa-fab" id="wa-fab" href="https://wa.me/919662550051" target="_blank" rel="noopener noreferrer" aria-label="Order on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    <span>Order on WhatsApp</span>
+  </a>
 
-  <!-- ===== WATER CURSOR ===== -->
-  <div class="water-cursor" id="water-cursor"></div>
+  <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">↑</button>
 
   <script src="map-config.js"></script>
   <script src="offer-config.js"></script>

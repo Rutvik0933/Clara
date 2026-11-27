@@ -1,35 +1,35 @@
 // ===== PURE CLARA – DATA STORE =====
-// This file acts as the dynamic data layer.
-// Admin panel reads/writes here via localStorage.
+// Default website content. The admin panel publishes edits to the Cloudflare
+// Worker; see the content-loading section at the end of this file.
 
-const CLARA_KEY = 'claraData';
+const CLARA_KEY = 'claraData'; // legacy browser-only drafts from the first admin panel
 
 const defaultData = {
   hero: {
     tagline: "Pure CLARA Water — also known as CLARA Water — is premium packaged drinking water by AR Beverages for homes, offices, events and businesses in Gujarat.",
     badge: "Premium Packaged Drinking Water",
-    image: "images/clara-200ml-splash-no-logo.png"
+    image: "images/real/green-500ml.jpg"
   },
   // Offers are disabled by default. The public homepage opens only the one offer
   // whose `enabled` value is true.
   offers: [],
   about: {
-    description: "Pure CLARA Water, also known as CLARA Water, is born from nature's finest water sources — pristine rivers untouched by industrial pollution. Every drop undergoes our 7-stage purification process, ensuring you receive water in its most natural and pure form.",
-    image: "images/clara_river_source.png"
+    description: "Pure CLARA Water, also known as CLARA Water, is rivulet water from the Narmada foothills. Every drop goes through our 7-stage purification process and is bottled with minerals, so you receive water that is clean, balanced and refreshing.",
+    image: "images/clara_river_source.jpg"
   },
   products: [
     {
       id: 1,
-      image: "images/clara_real_bottle.png",
+      image: "images/real/green-500ml.jpg",
       badge: "Bestseller",
-      name: "Pure CLARA 750ml",
-      shortDesc: "Non-Carbonated | Packaged Drinking Water",
-      description: "Our signature 750ml bottle. Perfect companion for travel, gym, and daily use. Purified from pristine river sources using advanced 7-stage filtration. BIS certified, zero additives.",
+      name: "Green Haven 500ml",
+      shortDesc: "Green Haven Edition | Everyday bottle",
+      description: "Our everyday 500 ml bottle from the Green Haven Edition. Rivulet water from the Narmada foothills, with minerals — the right size for work, travel, gym and daily hydration.",
       specs: [
-        { label: "Volume", value: "750 ml" },
+        { label: "Volume", value: "500 ml" },
+        { label: "Edition", value: "Green Haven" },
+        { label: "Source", value: "Narmada foothills" },
         { label: "Type", value: "Non-Carbonated" },
-        { label: "pH Level", value: "7.0 – 7.5" },
-        { label: "TDS", value: "< 50 ppm" },
         { label: "Certification", value: "BIS Certified" },
         { label: "Packaging", value: "PET Bottle" }
       ],
@@ -38,16 +38,16 @@ const defaultData = {
     },
     {
       id: 2,
-      image: "images/clara_products_lineup.png",
-      badge: "Popular",
-      name: "Pure CLARA 200ml",
-      shortDesc: "Compact | Travel Friendly",
-      description: "Portable 200ml bottle ideal for events, functions, offices, and travel. Same purity, convenient size. Great for bulk orders and events.",
+      image: "images/real/green-200ml.jpg",
+      badge: "Events favourite",
+      name: "Green Haven 200ml",
+      shortDesc: "Green Haven Edition | Pocket size",
+      description: "The compact 200 ml Green Haven bottle — made for weddings, functions, meetings and events where every guest gets their own sealed bottle.",
       specs: [
         { label: "Volume", value: "200 ml" },
+        { label: "Edition", value: "Green Haven" },
+        { label: "Source", value: "Narmada foothills" },
         { label: "Type", value: "Non-Carbonated" },
-        { label: "pH Level", value: "7.0 – 7.5" },
-        { label: "TDS", value: "< 50 ppm" },
         { label: "Certification", value: "BIS Certified" },
         { label: "Packaging", value: "PET Bottle" }
       ],
@@ -56,16 +56,16 @@ const defaultData = {
     },
     {
       id: 3,
-      image: "images/clara_products_lineup.png",
-      badge: "Value Pack",
-      name: "Pure CLARA 1000ml",
-      shortDesc: "Family Size | Best Value",
-      description: "1-litre family pack. Ideal for home, office, and restaurants. Long-lasting hydration with superior purity guaranteed.",
+      image: "images/real/tennis-1l.jpg",
+      badge: "Family size",
+      name: "Green Haven 1 Litre",
+      shortDesc: "Green Haven Edition | Big bottle",
+      description: "The 1 litre Green Haven bottle for the home, the office desk, the car and long days on the move.",
       specs: [
-        { label: "Volume", value: "1000 ml" },
+        { label: "Volume", value: "1 Litre" },
+        { label: "Edition", value: "Green Haven" },
+        { label: "Source", value: "Narmada foothills" },
         { label: "Type", value: "Non-Carbonated" },
-        { label: "pH Level", value: "7.0 – 7.5" },
-        { label: "TDS", value: "< 50 ppm" },
         { label: "Certification", value: "BIS Certified" },
         { label: "Packaging", value: "PET Bottle" }
       ],
@@ -74,46 +74,68 @@ const defaultData = {
     },
     {
       id: 4,
-      image: "images/clara_products_lineup.png",
-      badge: "Bulk",
-      name: "Pure CLARA 20L Jar",
-      shortDesc: "Office & Home Delivery",
-      description: "20-litre water jar for home and office dispensers. Our most economical option for continuous hydration needs.",
+      image: "images/real/artist-700ml.jpg",
+      badge: "Artist Edition",
+      name: "Artist Edition 700ml",
+      shortDesc: "Artist Edition | Signature bottle",
+      description: "The Artist Edition 700 ml bottle with its sculpted shape and rose label — an elegant bottle for restaurants, hotels and everyday style.",
       specs: [
-        { label: "Volume", value: "20 Litres" },
+        { label: "Volume", value: "700 ml" },
+        { label: "Edition", value: "Artist" },
+        { label: "Source", value: "Narmada foothills" },
         { label: "Type", value: "Non-Carbonated" },
-        { label: "pH Level", value: "7.0 – 7.5" },
-        { label: "TDS", value: "< 50 ppm" },
         { label: "Certification", value: "BIS Certified" },
-        { label: "Packaging", value: "PC Jar" }
+        { label: "Packaging", value: "PET Bottle" }
       ],
-      price: "₹60",
+      price: "₹25",
+      available: true
+    },
+    {
+      id: 5,
+      image: "images/real/artist-200ml.jpg",
+      badge: "Artist Edition",
+      name: "Artist Edition 200ml",
+      shortDesc: "Artist Edition | Pocket size",
+      description: "The 200 ml Artist Edition bottle — the elegant small bottle for premium weddings, receptions and hospitality.",
+      specs: [
+        { label: "Volume", value: "200 ml" },
+        { label: "Edition", value: "Artist" },
+        { label: "Source", value: "Narmada foothills" },
+        { label: "Type", value: "Non-Carbonated" },
+        { label: "Certification", value: "BIS Certified" },
+        { label: "Packaging", value: "PET Bottle" }
+      ],
+      price: "₹10",
       available: true
     }
   ],
+  // Photo for the large "Why CLARA" card (kept separate from the Our Story photo).
+  why: {
+    image: "images/real/lineup.jpg"
+  },
   benefits: [
-    { icon: "🌊", title: "Direct River Source", desc: "Sourced from pristine mountain rivers, ensuring the purest water at origin." },
-    { icon: "🔬", title: "7-Stage Purification", desc: "Advanced multi-stage filtration removes all impurities, bacteria, and contaminants." },
-    { icon: "✅", title: "BIS Certified", desc: "Approved by Bureau of Indian Standards. Quality you can trust." },
-    { icon: "💧", title: "Zero Additives", desc: "100% natural — no artificial minerals, flavors, or preservatives added." },
-    { icon: "♻️", title: "Eco Packaging", desc: "Food-grade PET bottles that are 100% recyclable for a greener planet." },
-    { icon: "🏔️", title: "Natural Minerals", desc: "Rich in naturally occurring minerals essential for daily health and wellness." }
+    { icon: "🏞️", title: "Narmada Foothills Source", desc: "Rivulet water from the Narmada foothills, carefully purified and bottled with minerals." },
+    { icon: "🔬", title: "7-Stage Purification", desc: "Advanced multi-stage filtration removes impurities, bacteria and contaminants." },
+    { icon: "✅", title: "BIS Certified", desc: "Approved by the Bureau of Indian Standards. Quality you can trust." },
+    { icon: "💧", title: "With Minerals", desc: "Bottled with minerals for a clean, balanced taste — no flavours, colours or preservatives." },
+    { icon: "🎨", title: "Two Editions", desc: "Green Haven for everyday hydration and the Artist Edition for an elegant table." },
+    { icon: "♻️", title: "Recyclable Packaging", desc: "Food-grade PET bottles that can be recycled." }
   ],
   gallery: [
     {
-      image: "images/clara_real_bottle.png",
-      title: "Clara, Your Ultimate",
-      subtitle: "Hydration Partner"
+      image: "images/real/pasta-700ml.jpg",
+      title: "Great food with luxury water",
+      subtitle: "the perfect combination"
     },
     {
-      image: "images/clara_river_source.png",
-      title: "Purified By Direct",
-      subtitle: "River"
+      image: "images/real/tennis-1l.jpg",
+      title: "Sip better,",
+      subtitle: "live smarter"
     },
     {
-      image: "images/clara_products_lineup.png",
-      title: "Feel The Purity",
-      subtitle: "in every drop"
+      image: "images/real/artist-700ml.jpg",
+      title: "Elegance in",
+      subtitle: "every drop"
     }
   ],
   testimonials: [
@@ -124,6 +146,7 @@ const defaultData = {
   ],
   contact: {
     phone: "+91 96625 50051",
+    phone2: "+91 78747 20676",
     email: "info@pureclarawater.com",
     address: "Huka Gam, Huka, Gujarat 382330",
     instagram: "@purewater_clara",
@@ -142,7 +165,7 @@ const defaultData = {
     description: "Celebrating sustainable hydration, pure water access, and community well-being.",
     videoTitle: "Pure CLARA - Feel The Purity (Purity Campaign 2026)",
     slides: [
-      { time: 0, text: "Sourcing Purity From Mountain Rivers...", subtext: "Sourced directly from pristine, untouched mountain rivers." },
+      { time: 0, text: "Sourcing Purity From The Narmada Foothills...", subtext: "Rivulet water from the Narmada foothills, bottled with minerals." },
       { time: 6, text: "7-Stage Advanced Purification...", subtext: "Multi-barrier filtration retains essential natural minerals." },
       { time: 12, text: "Government Approved Quality...", subtext: "Certified by the Bureau of Indian Standards (BIS)." },
       { time: 18, text: "Pure CLARA: Your Hydration Partner", subtext: "Experience purity, health, and refreshment in every drop." }
@@ -155,7 +178,7 @@ const defaultData = {
     description: "AR Beverages is our parent venture, founded on the principle of delivering the highest quality beverages. As the driving force behind Pure CLARA, AR Beverages oversees all sourcing, filtration operations, and quality standards to guarantee health and wellness in every sip."
   },
   footer: {
-    description: "Your Ultimate Hydration Partner. Pure water from pristine river sources, delivered with care.",
+    description: "Your Ultimate Hydration Partner. Rivulet water from the Narmada foothills, delivered with care.",
     copyright: "© 2026 PureLuxurious Water – Pure CLARA by AR Beverages. All Rights Reserved. | Premium Non-Carbonated Packaged Drinking Water | Gujarat, India"
   },
   map: {
@@ -171,31 +194,28 @@ const defaultData = {
   }
 };
 
-// Load data from localStorage or use defaults
-function getClaraData() {
+// ── CONTENT LOADING ──────────────────────────────────────────────
+// Website content is published from the admin panel to the Cloudflare Worker
+// (/api/content) and loaded by every visitor. The last copy this browser
+// received is cached so the page shows the latest content immediately.
+const CLARA_CONTENT_CACHE_KEY = 'claraContentCache';
+
+function getClaraContentCache() {
   try {
-    const stored = localStorage.getItem(CLARA_KEY);
-    if (stored) {
-      const parsed = JSON.parse(stored);
-      // Auto-migrate old default coordinates (22.3072, 70.8022) to new default coordinates (23.073171, 72.731736) and zoom
-      if (parsed.map && (parsed.map.latitude === 22.3072 || parsed.map.latitude === "22.3072")) {
-        parsed.map.latitude = defaultData.map.latitude;
-        parsed.map.longitude = defaultData.map.longitude;
-        parsed.map.zoom = defaultData.map.zoom;
-        parsed.map.factoryName = defaultData.map.factoryName;
-        parsed.map.address = defaultData.map.address;
-        localStorage.setItem(CLARA_KEY, JSON.stringify(parsed));
-      }
-      // Deep merge to ensure new fields are present
-      return applyPublicMapsKey(deepMerge(defaultData, parsed));
-    }
+    const cached = JSON.parse(localStorage.getItem(CLARA_CONTENT_CACHE_KEY) || 'null');
+    if (cached && cached.content && typeof cached.content === 'object') return cached;
   } catch (e) {}
-  return applyPublicMapsKey(JSON.parse(JSON.stringify(defaultData)));
+  return null;
+}
+
+function getClaraData() {
+  const base = JSON.parse(JSON.stringify(defaultData));
+  const cached = getClaraContentCache();
+  return applyPublicMapsKey(cached ? deepMerge(base, cached.content) : base);
 }
 
 // A browser-restricted Maps key belongs in map-config.js so the deployed
-// website uses it for every visitor. It deliberately takes precedence over
-// this browser's local admin draft value.
+// website uses it for every visitor.
 function applyPublicMapsKey(data) {
   const key = typeof window.CLARA_PUBLIC_MAPS_API_KEY === 'string'
     ? window.CLARA_PUBLIC_MAPS_API_KEY.trim()
@@ -207,8 +227,25 @@ function applyPublicMapsKey(data) {
   return data;
 }
 
-function saveClaraData(data) {
-  localStorage.setItem(CLARA_KEY, JSON.stringify(data));
+// Stores a published copy of the content in this browser's cache.
+function saveClaraData(data, updatedAt) {
+  try {
+    localStorage.setItem(CLARA_CONTENT_CACHE_KEY, JSON.stringify({ content: data, updatedAt: updatedAt || Date.now() }));
+  } catch (e) {}
+}
+
+// Edits made with the first admin panel were saved only in that browser
+// under "claraData". The admin panel offers to publish them once.
+function getLegacyClaraDraft() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(CLARA_KEY) || 'null');
+    return stored && typeof stored === 'object' ? stored : null;
+  } catch (e) { return null; }
+}
+
+function claraApiUrl(configName, fallbackPath) {
+  const configured = typeof window[configName] === 'string' ? window[configName].trim() : '';
+  return /^https:\/\//i.test(configured) ? configured.replace(/\/+$/, '') : fallbackPath;
 }
 
 function deepMerge(target, source) {
@@ -226,4 +263,7 @@ function deepMerge(target, source) {
 // Expose globally
 window.getClaraData = getClaraData;
 window.saveClaraData = saveClaraData;
+window.getClaraContentCache = getClaraContentCache;
+window.getLegacyClaraDraft = getLegacyClaraDraft;
+window.claraApiUrl = claraApiUrl;
 window.defaultClaraData = defaultData;

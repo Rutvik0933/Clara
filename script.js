@@ -5,28 +5,24 @@
 
   // ── DATA ─────────────────────────────────────────────────────────
   let data = getClaraData();
+  let publishedOffers = null;
 
   // ── LOADER ───────────────────────────────────────────────────────
-  window.addEventListener('load', () => {
+  // Hide the loader as soon as the page is usable instead of after a fixed
+  // delay, and never keep it longer than 1.5 s on slow connections.
+  let loaderDone = false;
+  function hideLoader() {
+    if (loaderDone) return;
+    loaderDone = true;
+    const loader = document.getElementById('loader');
+    if (loader) loader.classList.add('hidden');
     setTimeout(() => {
-      document.getElementById('loader').classList.add('hidden');
       window.__claraPageLoaded = true;
       prepareOfferPopup();
-    }, 2200);
-  });
-
-  // ── CURSOR ───────────────────────────────────────────────────────
-  const cursor = document.getElementById('water-cursor');
-  if (window.innerWidth > 768) {
-    document.addEventListener('mousemove', (e) => {
-      cursor.style.left = e.clientX + 'px';
-      cursor.style.top = e.clientY + 'px';
-    });
-    document.querySelectorAll('a, button, .product-card, .hero-bottle, .benefit-card').forEach(el => {
-      el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-      el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
-    });
+    }, 900);
   }
+  window.addEventListener('load', () => setTimeout(hideLoader, 150));
+  setTimeout(hideLoader, 1500);
 
   // ── PARTICLES ────────────────────────────────────────────────────
   const particleContainer = document.getElementById('particles');
@@ -136,7 +132,7 @@
 
   // Step 3: Staggered card animations (Products, Benefits, Testimonials)
   function applyStaggerToGrids() {
-    document.querySelectorAll('.products-grid, .benefits-grid, .testimonials-wrap, .deal-info, .footer-grid').forEach(grid => {
+    document.querySelectorAll('.products-grid, .testimonials-wrap, .deal-info, .footer-grid').forEach(grid => {
       if (grid.dataset.staggered) return;
       grid.dataset.staggered = 'true';
       const children = Array.from(grid.children);
@@ -154,11 +150,13 @@
   function updateParallax() {
     const scrollY = window.scrollY;
 
-    // Hero bottle parallax
+    // Hero bottle: a slow zoom inside the arch as the page scrolls
     const bottle = document.getElementById('hero-bottle');
-    if (bottle) {
-      bottle.style.transform = `translateY(${scrollY * 0.04}px)`;
+    if (bottle && scrollY < window.innerHeight * 1.2) {
+      bottle.style.transform = `scale(${1 + scrollY * 0.00018}) translateY(${scrollY * 0.03}px)`;
     }
+
+    updatePurityJourney();
 
     // Hero ripples parallax
     document.querySelectorAll('.water-ripple').forEach((ripple, i) => {
@@ -184,6 +182,20 @@
         bgText.style.transform = `translateY(${offset}px)`;
       }
     }
+  }
+
+  // The 7 purification stages light up one by one as the section scrolls past.
+  function updatePurityJourney() {
+    const steps = document.getElementById('purity-steps');
+    if (!steps) return;
+    const rect = steps.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const progress = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (rect.height + vh * 0.35)));
+    const items = steps.querySelectorAll('.purity-step');
+    const activeCount = Math.ceil(progress * items.length);
+    items.forEach((item, i) => item.classList.toggle('active', i < activeCount));
+    const fill = document.getElementById('purity-meter-fill');
+    if (fill) fill.style.width = `${(progress * 100).toFixed(1)}%`;
   }
 
   // Step 5: Smooth eased counter animation
@@ -249,22 +261,8 @@
     const dealContent = document.querySelector('.deal-content');
     if (dealContent && !dealContent.classList.contains('reveal-blur')) dealContent.classList.add('reveal-blur');
 
-    // Hero elements (immediate stagger)
-    const heroBadge = document.querySelector('.hero-badge');
-    const heroTitle = document.querySelector('.hero-title');
-    const heroSub   = document.querySelector('.hero-sub');
-    const heroBtns  = document.querySelector('.hero-buttons');
-    const heroStats = document.querySelector('.hero-stats');
-    [heroBadge, heroTitle, heroSub, heroBtns, heroStats].forEach((el, i) => {
-      if (el) {
-        el.style.animationDelay = `${0.3 + i * 0.15}s`;
-        el.style.animation = `fadeInUp 0.8s cubic-bezier(0.16,1,0.3,1) ${0.3 + i * 0.15}s both`;
-      }
-    });
-
-    // Section titles - word reveal
-    splitIntoWords('.section-title');
-    addShimmerLines();
+    // Hero entrance animations are handled in CSS. Section titles keep their
+    // markup (the italic accent words), so they are not split into words.
   }
 
   // Step 7: Scroll progress indicator
@@ -277,7 +275,7 @@
       indicator.id = 'scroll-progress';
       Object.assign(indicator.style, {
         position: 'fixed', top: '0', left: '0', height: '3px', zIndex: '10001',
-        background: 'linear-gradient(90deg, #0e7490, #22d3ee)',
+        background: 'linear-gradient(90deg, #06506a, #38bdf8)',
         transition: 'width 0.1s ease', pointerEvents: 'none'
       });
       document.body.appendChild(indicator);
@@ -315,6 +313,7 @@
   // ── POPULATE CONTENT ──────────────────────────────────────────────
   function populateAll() {
     data = getClaraData();
+    if (publishedOffers) data.offers = publishedOffers;
     populateHero();
     populateAbout();
     populateCampaign();
@@ -329,10 +328,9 @@
     populateFooter();
     populateMap();
     if (window.__claraPageLoaded) prepareOfferPopup();
+    refreshBulkCalculator();
     // Re-apply animations on dynamically generated content
     setTimeout(() => {
-      splitIntoWords('.section-title');
-      addShimmerLines();
       applyStaggerToGrids();
       observeRevealElements();
     }, 50);
@@ -393,44 +391,69 @@
     });
   }
 
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  // "Why CLARA": the first benefit becomes a photo feature card (its own photo,
+  // data.why.image), the others are an elegant numbered list beside it.
   function populateBenefits() {
     const grid = document.getElementById('benefits-grid');
     if (!grid) return;
-    grid.innerHTML = '';
-    data.benefits.forEach(b => {
-      const card = document.createElement('div');
-      card.className = 'benefit-card reveal-up';
-      card.innerHTML = `<span class="benefit-icon">${b.icon}</span><h3>${b.title}</h3><p>${b.desc}</p>`;
-      grid.appendChild(card);
+    grid.replaceChildren();
+    const [first, ...rest] = data.benefits || [];
+    if (!first) return;
+
+    const feature = el('article', 'benefit-feature reveal-left');
+    const photo = el('img', 'benefit-feature-img');
+    photo.src = (data.why && data.why.image) || 'images/real/lineup.jpg';
+    photo.alt = '';
+    photo.loading = 'lazy';
+    const body = el('div', 'benefit-feature-body');
+    body.append(el('span', 'benefit-icon', first.icon), el('h3', '', first.title), el('p', '', first.desc));
+    const facts = el('div', 'benefit-feature-facts');
+    [['7', 'Stages'], ['2', 'Editions'], ['BIS', 'Certified']].forEach(([value, label]) => {
+      const fact = el('div');
+      fact.append(el('strong', '', value), el('span', '', label));
+      facts.appendChild(fact);
     });
-    document.querySelectorAll('.reveal-up').forEach(el => revealObs.observe(el));
+    body.appendChild(facts);
+    feature.append(photo, body);
+
+    const list = el('ol', 'benefit-list reveal-right');
+    rest.forEach((b, i) => {
+      const item = el('li', 'benefit-item');
+      const text = el('div', 'benefit-item-text');
+      text.append(el('h3', '', b.title), el('p', '', b.desc));
+      item.append(el('span', 'benefit-num', String(i + 2).padStart(2, '0')), el('span', 'benefit-icon', b.icon), text);
+      list.appendChild(item);
+    });
+
+    grid.append(feature, list);
+    observeRevealElements();
   }
 
+  // Gallery: an editorial row of photo cards (scrolls sideways on phones).
   function populateGallery() {
-    const strip = document.getElementById('gallery-strip');
-    const dots = document.getElementById('gal-dots');
-    if (!strip || !dots) return;
-    strip.innerHTML = '';
-    dots.innerHTML = '';
-    data.gallery.forEach((g, i) => {
-      const slide = document.createElement('div');
-      slide.className = 'gallery-slide';
-      slide.innerHTML = `
-        <img src="${g.image}" alt="${g.title} – CLARA Water" loading="lazy" />
-        <div class="gallery-slide-overlay"></div>
-        <div class="gallery-slide-text">
-          <h3>${g.title}</h3>
-          <p>${g.subtitle}</p>
-        </div>
-      `;
-      strip.appendChild(slide);
-      const dot = document.createElement('button');
-      dot.className = 'gal-dot' + (i === 0 ? ' active' : '');
-      dot.setAttribute('aria-label', 'Slide ' + (i + 1));
-      dot.addEventListener('click', () => goToSlide(i));
-      dots.appendChild(dot);
+    const grid = document.getElementById('gallery-strip');
+    if (!grid) return;
+    grid.replaceChildren();
+    (data.gallery || []).forEach((g, i) => {
+      const card = el('figure', 'gallery-card reveal-up');
+      card.dataset.delay = (i * 0.12).toFixed(2);
+      const img = el('img');
+      img.src = g.image;
+      img.alt = `${g.title || ''} ${g.subtitle || ''} – Pure CLARA Water`.trim();
+      img.loading = 'lazy';
+      const caption = el('figcaption');
+      caption.append(el('span', 'gallery-index', String(i + 1).padStart(2, '0')), el('strong', '', g.title || ''), el('em', '', g.subtitle || ''));
+      card.append(img, caption);
+      grid.appendChild(card);
     });
-    initGallery();
+    observeRevealElements();
   }
 
   function populateTestimonials() {
@@ -566,14 +589,19 @@
 
   function populateContact() {
     const c = data.contact;
-    setText('contact-phone', c.phone);
+    const phones = [c.phone, c.phone2].filter(Boolean).join(' · ');
+    setText('contact-phone', phones);
     setText('contact-email', c.email);
     setText('contact-address', c.address);
-    setText('footer-phone', c.phone);
+    setText('footer-phone', phones);
     setText('footer-email', c.email);
     setText('footer-address', c.address);
     const wabtn = document.getElementById('social-wa-btn');
     if (wabtn) wabtn.href = `https://wa.me/${c.whatsapp}`;
+    const waFab = document.getElementById('wa-fab');
+    if (waFab && c.whatsapp) {
+      waFab.href = `https://wa.me/${String(c.whatsapp).replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hello Pure CLARA! I would like to order drinking water.')}`;
+    }
     const instabtn = document.getElementById('social-insta-btn');
     if (instabtn) instabtn.href = `https://instagram.com/${c.instagram.replace('@', '')}`;
     const googleReviewLink = document.getElementById('google-review-link');
@@ -714,11 +742,38 @@
 
       const payload = await response.json();
       if (!payload || !Object.prototype.hasOwnProperty.call(payload, 'offer')) return;
-      data.offers = payload.offer ? [payload.offer] : [];
+      publishedOffers = payload.offer ? [payload.offer] : [];
+      data.offers = publishedOffers;
       if (window.__claraPageLoaded) prepareOfferPopup();
     } catch (_) {
-      // Cloud offer sync is optional until the Worker KV binding is configured.
-      // Keep the current browser's local admin draft available as a fallback.
+      // Keep the offers from the published content as a fallback.
+    }
+  }
+
+  // Loads the content published from the admin panel. The cached copy is
+  // shown first; the page only re-renders when a newer version exists.
+  async function loadPublishedContent() {
+    try {
+      const response = await fetch(claraApiUrl('CLARA_CONTENT_API_URL', '/api/content'), {
+        headers: { Accept: 'application/json' }
+      });
+      if (!response.ok) return;
+      const payload = await response.json();
+      if (!payload || !Object.prototype.hasOwnProperty.call(payload, 'content')) return;
+
+      const cached = getClaraContentCache();
+      if (!payload.content) {
+        if (cached) {
+          localStorage.removeItem('claraContentCache');
+          populateAll();
+        }
+        return;
+      }
+      if (cached && cached.updatedAt === payload.updatedAt) return;
+      saveClaraData(payload.content, payload.updatedAt);
+      populateAll();
+    } catch (_) {
+      // Keep showing the cached or default content.
     }
   }
 
@@ -731,36 +786,146 @@
     if (event.key === 'Escape' && document.getElementById('offer-popup')?.classList.contains('open')) closeOfferPopup();
   });
 
-  // ── GALLERY SLIDER ────────────────────────────────────────────────
-  let currentSlide = 0;
+  // ── BULK ORDER CALCULATOR ─────────────────────────────────────────
+  let calcSelected = 0;
+  let calcBound = false;
 
-  function goToSlide(index) {
-    const strip = document.getElementById('gallery-strip');
-    const dotsEl = document.querySelectorAll('.gal-dot');
-    currentSlide = (index + data.gallery.length) % data.gallery.length;
-    strip.style.transform = `translateX(-${currentSlide * 100}vw)`;
-    dotsEl.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+  function calcProducts() {
+    return (Array.isArray(data.products) ? data.products : []).filter(p => p && p.available !== false && p.name);
   }
 
-  function initGallery() {
-    document.getElementById('gal-prev').addEventListener('click', () => goToSlide(currentSlide - 1));
-    document.getElementById('gal-next').addEventListener('click', () => goToSlide(currentSlide + 1));
-    let timer = setInterval(() => goToSlide(currentSlide + 1), 4500);
-    const gallery = document.querySelector('.gallery');
-    if (gallery) {
-      gallery.addEventListener('mouseenter', () => clearInterval(timer));
-      gallery.addEventListener('mouseleave', () => { timer = setInterval(() => goToSlide(currentSlide + 1), 4500); });
+  function calcPrice(product) {
+    const value = parseFloat(String(product.price || '').replace(/[^0-9.]/g, ''));
+    return Number.isFinite(value) ? value : 0;
+  }
+
+  function calcUnit(product, quantity) {
+    const jar = /jar|20\s*l/i.test(product.name);
+    return (jar ? 'jar' : 'bottle') + (quantity === 1 ? '' : 's');
+  }
+
+  function calcShortName(product) {
+    return product.name.replace(/^pure\s*clara\s*/i, '').trim() || product.name;
+  }
+
+  function formatRupees(value) {
+    return '₹' + Math.round(value).toLocaleString('en-IN');
+  }
+
+  function calcQuantity() {
+    const input = document.getElementById('calc-qty');
+    const value = parseInt(input ? input.value : '', 10);
+    return Number.isFinite(value) && value > 0 ? Math.min(value, 100000) : 0;
+  }
+
+  function calcMessage() {
+    const products = calcProducts();
+    const product = products[calcSelected];
+    if (!product) return '';
+    const quantity = calcQuantity();
+    const occasion = document.getElementById('calc-occasion')?.value || 'Other';
+    return [
+      'Hello Pure CLARA! I would like a quote:',
+      `• Product: ${product.name}`,
+      `• Quantity: ${quantity.toLocaleString('en-IN')} ${calcUnit(product, quantity)}`,
+      `• Occasion: ${occasion}`,
+      `• Estimated total: ${formatRupees(calcPrice(product) * quantity)}`,
+      'Please confirm the final price and delivery.'
+    ].join('\n');
+  }
+
+  function updateBulkCalculator() {
+    const products = calcProducts();
+    const sizes = document.getElementById('calc-sizes');
+    if (!sizes || !products.length) return;
+    calcSelected = Math.min(calcSelected, products.length - 1);
+    sizes.querySelectorAll('.calc-size').forEach((button, i) => {
+      button.setAttribute('aria-checked', String(i === calcSelected));
+      button.tabIndex = i === calcSelected ? 0 : -1;
+    });
+
+    const product = products[calcSelected];
+    const quantity = calcQuantity();
+    const total = calcPrice(product) * quantity;
+    const totalEl = document.getElementById('calc-total');
+    const detailEl = document.getElementById('calc-detail');
+    if (totalEl) totalEl.textContent = formatRupees(total);
+    if (detailEl) {
+      detailEl.textContent = quantity
+        ? `${quantity.toLocaleString('en-IN')} ${calcUnit(product, quantity)} of ${calcShortName(product)} at ${product.price} each`
+        : 'Enter a quantity';
     }
-    // Touch support
-    let touchStartX = 0;
-    const strip = document.getElementById('gallery-strip');
-    if (strip) {
-      strip.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
-      strip.addEventListener('touchend', e => {
-        const diff = touchStartX - e.changedTouches[0].clientX;
-        if (Math.abs(diff) > 40) goToSlide(currentSlide + (diff > 0 ? 1 : -1));
+    document.querySelectorAll('.calc-presets [data-qty]').forEach(button => {
+      button.classList.toggle('active', Number(button.dataset.qty) === quantity);
+    });
+
+    const wa = document.getElementById('calc-whatsapp');
+    const number = String((data.contact && data.contact.whatsapp) || '').replace(/[^0-9]/g, '');
+    if (wa && number) wa.href = `https://wa.me/${number}?text=${encodeURIComponent(calcMessage())}`;
+  }
+
+  function refreshBulkCalculator() {
+    const sizes = document.getElementById('calc-sizes');
+    if (!sizes) return;
+    sizes.replaceChildren();
+    calcProducts().forEach((product, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'calc-size';
+      button.setAttribute('role', 'radio');
+      const name = document.createElement('strong');
+      name.textContent = calcShortName(product);
+      const price = document.createElement('span');
+      price.textContent = `${product.price} / ${calcUnit(product, 1)}`;
+      button.append(name, price);
+      button.addEventListener('click', () => { calcSelected = index; updateBulkCalculator(); });
+      sizes.appendChild(button);
+    });
+
+    if (!calcBound) {
+      calcBound = true;
+      // Events usually order the small bottle, so start there when it exists.
+      const small = calcProducts().findIndex(p => /\b200\s*ml\b/i.test(p.name));
+      if (small >= 0) calcSelected = small;
+      const qty = document.getElementById('calc-qty');
+      if (qty) qty.addEventListener('input', updateBulkCalculator);
+      document.querySelectorAll('[data-qty-step]').forEach(button => {
+        button.addEventListener('click', () => {
+          const next = Math.max(1, calcQuantity() + Number(button.dataset.qtyStep));
+          if (qty) qty.value = String(next);
+          updateBulkCalculator();
+        });
+      });
+      document.querySelectorAll('.calc-presets [data-qty]').forEach(button => {
+        button.addEventListener('click', () => {
+          if (qty) qty.value = button.dataset.qty;
+          updateBulkCalculator();
+        });
+      });
+      document.getElementById('calc-occasion')?.addEventListener('change', updateBulkCalculator);
+      sizes.addEventListener('keydown', event => {
+        if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(event.key)) return;
+        event.preventDefault();
+        const count = calcProducts().length;
+        calcSelected = (calcSelected + (event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : -1) + count) % count;
+        updateBulkCalculator();
+        sizes.querySelectorAll('.calc-size')[calcSelected]?.focus();
+      });
+      document.getElementById('bulk-calc')?.addEventListener('submit', event => event.preventDefault());
+      document.getElementById('calc-whatsapp')?.addEventListener('click', event => {
+        if (!calcQuantity()) { event.preventDefault(); qty?.focus(); }
+      });
+      document.getElementById('calc-inquiry')?.addEventListener('click', () => {
+        if (!calcQuantity()) { qty?.focus(); return; }
+        const subject = document.getElementById('form-inquiry');
+        const message = document.getElementById('form-message');
+        if (subject) { subject.value = 'bulk'; subject.dispatchEvent(new Event('change')); }
+        if (message) message.value = calcMessage();
+        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => document.getElementById('form-name')?.focus({ preventScroll: true }), 700);
       });
     }
+    updateBulkCalculator();
   }
 
   // ── PRODUCT MODAL ─────────────────────────────────────────────────
@@ -896,52 +1061,91 @@
         return;
       }
 
+      const websiteEl = contactForm.querySelector('#form-website');
       const inquiry = {
-        id: Date.now(),
         name: name,
         email: email,
         phone: phone,
         subject: subject,
-        message: message || '(No message content)',
-        date: new Date().toLocaleString(),
-        status: 'new'
+        message: message,
+        website: (websiteEl?.value || '').trim()
       };
 
-      try {
-        const inquiries = JSON.parse(localStorage.getItem('claraInquiries') || '[]');
-        inquiries.unshift(inquiry);
-        localStorage.setItem('claraInquiries', JSON.stringify(inquiries));
-        
-        console.log('✅ Inquiry saved:', inquiry);
+      const successEl = document.getElementById('form-success');
+      const failureEl = document.getElementById('form-failure');
+      if (successEl) successEl.classList.remove('show');
+      if (failureEl) failureEl.classList.remove('show');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
 
-        btn.textContent = 'Sending...';
-        btn.disabled = true;
-
-        setTimeout(() => {
-          const successEl = document.getElementById('form-success');
-          if (successEl) successEl.classList.add('show');
-          btn.textContent = 'Send Message';
-          btn.disabled = false;
-          this.reset();
-          
-          // Clear errors on reset
+      submitInquiry(inquiry)
+        .then(() => {
+          if (successEl) {
+            successEl.classList.add('show');
+            setTimeout(() => successEl.classList.remove('show'), 6000);
+          }
+          contactForm.reset();
           clearInputError(nameEl);
           clearInputError(phoneEl);
           clearInputError(emailEl);
           clearInputError(inquiryEl);
-          
-          // Safely dispatch storage event (blocked on file:// but not an error)
-          try {
-            window.dispatchEvent(new StorageEvent('storage', { key: 'claraInquiries', newValue: localStorage.getItem('claraInquiries') }));
-          } catch(storageErr) { /* file:// protocol restriction – safe to ignore */ }
-          
-          if (successEl) setTimeout(() => successEl.classList.remove('show'), 5000);
-        }, 1500);
-      } catch (err) {
-        console.error('❌ Error saving inquiry:', err);
-        alert('Failed to save request. Please try again.');
-      }
+        })
+        .catch(err => {
+          console.error('Inquiry could not be sent:', err);
+          showInquiryFallback(inquiry);
+        })
+        .finally(() => {
+          btn.textContent = 'Send Message';
+          btn.disabled = false;
+        });
     });
+  }
+
+  function getInquiryApiUrl() {
+    const configured = typeof window.CLARA_INQUIRY_API_URL === 'string'
+      ? window.CLARA_INQUIRY_API_URL.trim()
+      : '';
+    return /^https:\/\//i.test(configured) ? configured : '/api/inquiries';
+  }
+
+  async function submitInquiry(inquiry) {
+    const response = await fetch(getInquiryApiUrl(), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(inquiry)
+    });
+    if (!response.ok) throw new Error(`status_${response.status}`);
+    const payload = await response.json();
+    if (!payload || payload.ok !== true) throw new Error('invalid_response');
+  }
+
+  // If the inquiry service is unreachable, never pretend the message was sent:
+  // offer WhatsApp with the visitor's message already filled in.
+  function showInquiryFallback(inquiry) {
+    const failureEl = document.getElementById('form-failure');
+    if (!failureEl) {
+      alert('Your message could not be sent. Please call or WhatsApp us.');
+      return;
+    }
+    const contact = data.contact || {};
+    const whatsapp = String(contact.whatsapp || '').replace(/[^0-9]/g, '');
+    const waLink = document.getElementById('form-failure-whatsapp');
+    if (waLink && whatsapp) {
+      const text = [
+        `Hello Pure CLARA, I am ${inquiry.name}.`,
+        `Inquiry: ${inquiry.subject}`,
+        `Phone: ${inquiry.phone}`,
+        `Email: ${inquiry.email}`,
+        inquiry.message
+      ].filter(Boolean).join('\n');
+      waLink.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`;
+    }
+    const phoneLink = document.getElementById('form-failure-phone');
+    if (phoneLink && contact.phone) {
+      phoneLink.textContent = contact.phone;
+      phoneLink.href = `tel:${contact.phone.replace(/[^0-9+]/g, '')}`;
+    }
+    failureEl.classList.add('show');
   }
 
   // ── CAMPAIGN VIDEO PLAYER ─────────────────────────────────────────
@@ -1839,12 +2043,13 @@
 
   // ── INIT ──────────────────────────────────────────────────────────
   populateAll();
+  loadPublishedContent();
   loadPublishedOffer();
   initCampaignVideoPlayer();
 
-  // Listen for data updates from admin panel
+  // Re-render when the admin panel publishes in another tab of this browser.
   window.addEventListener('storage', (e) => {
-    if (e.key === 'claraData') populateAll();
+    if (e.key === 'claraContentCache') populateAll();
   });
 
 })();

@@ -3,500 +3,525 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pure CLARA – Admin Panel</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Pure CLARA – Admin</title>
+  <link rel="icon" href="/images/favicon-512.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&family=Dancing+Script:wght@600&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="admin.css" />
 </head>
 <body>
 
-  <!-- LOGIN SCREEN -->
+  <!-- ===== LOGIN ===== -->
   <div id="login-screen" class="login-screen">
-    <div class="login-card">
-      <div class="login-logo">
-        <div class="login-drop"></div>
-        <div>
-          <span class="logo-pure">pure</span>
-          <span class="logo-clara">CLARA</span>
-        </div>
+    <div class="login-brand">
+      <div class="login-brand-inner">
+        <div class="brand-logo"><span class="logo-pure">pure</span><span class="logo-clara">CLARA</span></div>
+        <p class="login-brand-title">Your website, <em>orders</em> and customers — in one calm place.</p>
+        <ul class="login-brand-points">
+          <li>See every customer request the moment it arrives</li>
+          <li>Update products, prices and photos for every visitor</li>
+          <li>Publish offers to phones and computers instantly</li>
+        </ul>
       </div>
-      <h2>Admin Panel</h2>
-      <p class="login-sub">Login to manage your website content</p>
-      <form id="login-form" novalidate>
-        <div class="form-group">
-          <label for="admin-user">Username</label>
-          <input type="text" id="admin-user" class="form-input" placeholder="admin" autocomplete="username" />
-        </div>
-        <div class="form-group">
-          <label for="admin-pass">Password</label>
-          <input type="password" id="admin-pass" class="form-input" placeholder="••••••••" autocomplete="current-password" />
-        </div>
-        <div class="login-error" id="login-error">Invalid credentials. Try again.</div>
-        <button type="submit" class="btn-primary full-width" id="login-btn">Login</button>
-        <p class="login-hint">Default: admin / clara123</p>
+    </div>
+    <div class="login-panel">
+      <form id="login-form" class="login-card" novalidate>
+        <h1>Welcome back</h1>
+        <p class="login-sub">Log in to manage Pure CLARA.</p>
+        <!-- Lets the browser's password manager save this login. -->
+        <input type="text" id="admin-user" name="username" value="pure-clara-admin" autocomplete="username" hidden />
+        <label class="field-label" for="admin-pass">Admin password</label>
+        <input type="password" id="admin-pass" name="password" class="form-input" placeholder="••••••••" autocomplete="current-password" />
+        <div class="login-error" id="login-error" role="alert">Wrong password. Try again.</div>
+        <button type="submit" class="btn-primary full-width" id="login-btn">Log in</button>
+        <p class="login-hint">The password is the <code>OFFER_ADMIN_TOKEN</code> secret of the clara-offers-api Cloudflare Worker. Let your browser save it.</p>
       </form>
     </div>
   </div>
 
-  <!-- ADMIN APP -->
+  <!-- ===== APP ===== -->
   <div id="admin-app" class="admin-app hidden">
 
-    <!-- TOP BAR -->
-    <header class="admin-header">
-      <div class="admin-logo">
-        <span class="logo-pure">pure</span>
-        <span class="logo-clara">CLARA</span>
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><span class="logo-pure">pure</span><span class="logo-clara">CLARA</span></div>
         <span class="admin-tag">Admin</span>
       </div>
-      <div class="header-right">
-        <a href="index.html" target="_blank" class="btn-view">View Website ↗</a>
-        <button id="logout-btn" class="btn-logout">Logout</button>
-      </div>
-    </header>
+      <nav class="sidebar-nav" aria-label="Admin sections">
+        <p class="nav-group">Overview</p>
+        <a href="#dashboard" class="sidebar-link active" data-tab="dashboard"><span class="slink-icon">◎</span>Dashboard</a>
+        <a href="#inquiries" class="sidebar-link" data-tab="inquiries"><span class="slink-icon">✉</span>Customer Requests<span class="badge-count" id="inquiry-count-badge">0</span></a>
 
-    <div class="admin-layout">
+        <p class="nav-group">Website</p>
+        <a href="#hero" class="sidebar-link" data-tab="hero"><span class="slink-icon">⌂</span>Hero</a>
+        <a href="#products" class="sidebar-link" data-tab="products"><span class="slink-icon">💧</span>Products &amp; Prices</a>
+        <a href="#offers" class="sidebar-link" data-tab="offers"><span class="slink-icon">%</span>Offer Popup</a>
+        <a href="#about" class="sidebar-link" data-tab="about"><span class="slink-icon">❦</span>Our Story</a>
+        <a href="#benefits" class="sidebar-link" data-tab="benefits"><span class="slink-icon">✦</span>Why CLARA</a>
+        <a href="#gallery" class="sidebar-link" data-tab="gallery"><span class="slink-icon">▣</span>Gallery</a>
+        <a href="#testimonials" class="sidebar-link" data-tab="testimonials"><span class="slink-icon">❝</span>Reviews</a>
 
-      <!-- SIDEBAR -->
-      <aside class="admin-sidebar" id="admin-sidebar">
-        <nav class="sidebar-nav">
-          <a href="#" class="sidebar-link active" data-tab="dashboard">
-            <span class="slink-icon">📊</span> Dashboard
-          </a>
-          <a href="#" class="sidebar-link" data-tab="inquiries">
-            <span class="slink-icon">📩</span> Customer Requests
-            <span class="badge-count" id="inquiry-count-badge">0</span>
-          </a>
-          <a href="#" class="sidebar-link" data-tab="hero">
-            <span class="slink-icon">🏠</span> Hero Section
-          </a>
-          <a href="#" class="sidebar-link" data-tab="offers">
-            <span class="slink-icon">🏷️</span> Offer Popups
-          </a>
-          <a href="#" class="sidebar-link" data-tab="about">
-            <span class="slink-icon">📖</span> About Section
-          </a>
-          <a href="#" class="sidebar-link" data-tab="products">
-            <span class="slink-icon">💧</span> Products
-          </a>
-          <a href="#" class="sidebar-link" data-tab="benefits">
-            <span class="slink-icon">⭐</span> Benefits
-          </a>
-          <a href="#" class="sidebar-link" data-tab="gallery">
-            <span class="slink-icon">🖼️</span> Gallery
-          </a>
-          <a href="#" class="sidebar-link" data-tab="testimonials">
-            <span class="slink-icon">💬</span> Testimonials
-          </a>
-          <a href="#" class="sidebar-link" data-tab="contact">
-            <span class="slink-icon">📞</span> Contact & Social
-          </a>
-          <a href="#" class="sidebar-link" data-tab="dealer">
-            <span class="slink-icon">🤝</span> Dealership
-          </a>
-          <a href="#" class="sidebar-link" data-tab="footer">
-            <span class="slink-icon">📋</span> Footer
-          </a>
-          <a href="#" class="sidebar-link" data-tab="ar-beverages">
-            <span class="slink-icon">🥤</span> AR Beverages
-          </a>
-          <a href="#" class="sidebar-link" data-tab="map">
-            <span class="slink-icon">📍</span> Factory Map
-          </a>
-          <a href="#" class="sidebar-link" data-tab="settings">
-            <span class="slink-icon">⚙️</span> Settings
-          </a>
-        </nav>
-      </aside>
+        <p class="nav-group">Business</p>
+        <a href="#contact" class="sidebar-link" data-tab="contact"><span class="slink-icon">☏</span>Contact &amp; Social</a>
+        <a href="#dealer" class="sidebar-link" data-tab="dealer"><span class="slink-icon">⇄</span>Dealership</a>
+        <a href="#map" class="sidebar-link" data-tab="map"><span class="slink-icon">⌖</span>Factory Location</a>
+        <a href="#ar-beverages" class="sidebar-link" data-tab="ar-beverages"><span class="slink-icon">◆</span>AR Beverages</a>
+        <a href="#footer" class="sidebar-link" data-tab="footer"><span class="slink-icon">▭</span>Footer</a>
+        <a href="#settings" class="sidebar-link" data-tab="settings"><span class="slink-icon">⚙</span>Settings</a>
+      </nav>
+      <a href="index.html" target="_blank" rel="noopener" class="sidebar-site">View live website ↗</a>
+    </aside>
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
 
-      <!-- MAIN CONTENT -->
+    <div class="admin-main-wrap">
+      <header class="admin-topbar">
+        <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-controls="admin-sidebar">☰</button>
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+        <div class="topbar-right">
+          <button class="publish-pill" id="publish-status" type="button" title="Website publishing status">
+            <span class="pill-dot"></span><span class="pill-text">Checking…</span>
+          </button>
+          <button id="logout-btn" class="btn-quiet">Log out</button>
+        </div>
+      </header>
+
       <main class="admin-main" id="admin-main">
 
-        <!-- DASHBOARD TAB -->
-        <div class="tab-content active" id="tab-dashboard">
+        <!-- ===== DASHBOARD ===== -->
+        <section class="tab-content active" id="tab-dashboard">
           <div class="tab-header">
-            <h1>Dashboard</h1>
-            <p>Welcome back! Manage your Pure CLARA website content below.</p>
+            <p class="eyebrow" id="dash-date"></p>
+            <h1 id="dash-greeting">Good day</h1>
+            <p>Here is what is happening with Pure CLARA.</p>
           </div>
-          <div class="stats-row">
-            <div class="dash-stat"><span class="ds-icon">💧</span><div><strong id="d-products-count">4</strong><span>Products</span></div></div>
-            <div class="dash-stat"><span class="ds-icon">⭐</span><div><strong id="d-benefits-count">6</strong><span>Benefits</span></div></div>
-            <div class="dash-stat"><span class="ds-icon">🖼️</span><div><strong id="d-gallery-count">3</strong><span>Gallery Slides</span></div></div>
-            <div class="dash-stat"><span class="ds-icon">💬</span><div><strong id="d-testimonials-count">4</strong><span>Reviews</span></div></div>
-          </div>
-          <div class="quick-actions">
-            <h3>Quick Actions</h3>
-            <div class="qa-grid">
-              <button class="qa-card" data-goto="products"><span>💧</span> Manage Products</button>
-              <button class="qa-card" data-goto="gallery"><span>🖼️</span> Update Gallery</button>
-              <button class="qa-card" data-goto="contact"><span>📞</span> Edit Contact Info</button>
-              <button class="qa-card" data-goto="inquiries"><span>📩</span> View Inquiries</button>
-            </div>
-          </div>
-          <div class="dash-info">
-            <div class="info-card">
-              <h4>📱 Instagram</h4>
-              <p id="dash-instagram">@purewater_clara</p>
-            </div>
-            <div class="info-card">
-              <h4>📞 Phone</h4>
-              <p id="dash-phone">+91 96625 50051</p>
-            </div>
-            <div class="info-card">
-              <h4>📧 Email</h4>
-              <p id="dash-email">info@pureclarawater.com</p>
-            </div>
-          </div>
-        </div>
 
-        <!-- CUSTOMER REQUESTS TAB -->
-        <div class="tab-content" id="tab-inquiries">
-          <div class="tab-header">
-            <h1>Customer Requests</h1>
-            <p>Manage and respond to website inquiries</p>
+          <div class="legacy-banner hidden" id="legacy-banner">
+            <div>
+              <strong>Edits saved only on this computer were found.</strong>
+              <p>The old admin panel saved your changes in this browser only, so visitors never saw them. Publish them now to show them on the live website.</p>
+            </div>
+            <div class="legacy-actions">
+              <button class="btn-primary" id="legacy-publish">Publish these edits</button>
+              <button class="btn-quiet" id="legacy-dismiss">Discard</button>
+            </div>
           </div>
-          
+
+          <div class="kpi-grid">
+            <button class="kpi-card kpi-accent" data-goto="inquiries" data-filter="new">
+              <span class="kpi-label">New requests</span>
+              <strong class="kpi-value" id="kpi-new">–</strong>
+              <span class="kpi-foot">Waiting for a reply</span>
+            </button>
+            <button class="kpi-card" data-goto="inquiries" data-filter="all">
+              <span class="kpi-label">This week</span>
+              <strong class="kpi-value" id="kpi-week">–</strong>
+              <span class="kpi-foot" id="kpi-week-foot">Requests in the last 7 days</span>
+            </button>
+            <button class="kpi-card" data-goto="inquiries" data-filter="quoted">
+              <span class="kpi-label">Quotes sent</span>
+              <strong class="kpi-value" id="kpi-quoted">–</strong>
+              <span class="kpi-foot">Waiting for the customer</span>
+            </button>
+            <button class="kpi-card" data-goto="inquiries" data-filter="won">
+              <span class="kpi-label">Orders won</span>
+              <strong class="kpi-value" id="kpi-won">–</strong>
+              <span class="kpi-foot" id="kpi-won-foot">All time</span>
+            </button>
+          </div>
+
+          <div class="dash-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Requests, last 14 days</h2>
+                <span class="panel-meta" id="dash-chart-total"></span>
+              </div>
+              <div class="bar-chart" id="dash-chart" role="img" aria-label="Requests per day for the last 14 days"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>By type</h2></div>
+              <div class="type-list" id="dash-types"></div>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Latest requests</h2>
+                <button class="link-btn" data-goto="inquiries" data-filter="all">View all →</button>
+              </div>
+              <div class="recent-list" id="dash-recent"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>Website</h2></div>
+              <dl class="site-facts">
+                <div><dt>Last published</dt><dd id="dash-published">–</dd></div>
+                <div><dt>Offer popup</dt><dd id="dash-offer">–</dd></div>
+                <div><dt>Products</dt><dd id="d-products-count">–</dd></div>
+                <div><dt>Gallery slides</dt><dd id="d-gallery-count">–</dd></div>
+                <div><dt>Phone</dt><dd id="dash-phone">–</dd></div>
+              </dl>
+              <div class="quick-grid">
+                <button class="quick-btn" data-goto="products">Edit prices</button>
+                <button class="quick-btn" data-goto="offers">New offer</button>
+                <button class="quick-btn" data-goto="gallery">Add photos</button>
+                <button class="quick-btn" data-goto="contact">Contact info</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== CUSTOMER REQUESTS ===== -->
+        <section class="tab-content" id="tab-inquiries">
+          <div class="tab-header tab-header-row">
+            <div>
+              <h1>Customer Requests</h1>
+              <p>Every message from the website contact form and bulk-order planner.</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn-quiet" onclick="exportInquiriesCsv()">Export CSV</button>
+              <button class="btn-secondary" onclick="refreshInquiries()">↻ Refresh</button>
+            </div>
+          </div>
+          <p id="inquiry-sync-status" class="sync-status"></p>
+
           <div class="filter-bar">
             <div class="search-box">
-              <span class="search-icon">🔍</span>
-              <input type="text" id="inquiry-search" class="form-input" placeholder="Search by name, email or phone..." oninput="filterInquiries()" />
+              <span class="search-icon">⌕</span>
+              <input type="search" id="inquiry-search" class="form-input" placeholder="Search name, phone, email or message…" oninput="filterInquiries()" />
             </div>
-            <div class="filter-group">
-              <button class="filter-btn active" data-status="all" onclick="setInquiryFilter('all')">All</button>
-              <button class="filter-btn" data-status="new" onclick="setInquiryFilter('new')">New</button>
-              <button class="filter-btn" data-status="read" onclick="setInquiryFilter('read')">Responded</button>
+            <div class="filter-group" id="inquiry-filters">
+              <button class="filter-btn active" data-status="all">All <span></span></button>
+              <button class="filter-btn" data-status="new">New <span></span></button>
+              <button class="filter-btn" data-status="contacted">Contacted <span></span></button>
+              <button class="filter-btn" data-status="quoted">Quoted <span></span></button>
+              <button class="filter-btn" data-status="won">Won <span></span></button>
+              <button class="filter-btn" data-status="lost">Lost <span></span></button>
             </div>
           </div>
 
-          <div id="inquiries-list" class="items-list inquiries-list">
-            <!-- Injected by JS -->
-          </div>
-        </div>
+          <div id="inquiries-list" class="inquiries-list"></div>
+        </section>
 
-        <!-- HERO TAB -->
-        <div class="tab-content" id="tab-hero">
+        <!-- ===== HERO ===== -->
+        <section class="tab-content" id="tab-hero">
           <div class="tab-header">
-            <h1>Hero Section</h1>
-            <p>Edit hero bottle image, badge text, and tagline</p>
+            <h1>Hero</h1>
+            <p>The first thing visitors see: the bottle photo, the small badge and the description.</p>
           </div>
-          <div class="form-card">
-            <h3>🍾 Hero Bottle Image</h3>
-            <div id="hero-img-uploader"><!-- Injected by JS --></div>
-          </div>
-          <div class="form-card">
-            <h3>📝 Hero Text Content</h3>
-            <div class="form-group">
-              <label>Badge Label (top small text)</label>
-              <input type="text" id="hero-badge" class="form-input" placeholder="Premium Packaged Drinking Water" />
+          <div class="form-grid">
+            <div class="form-card">
+              <h3>Bottle photo</h3>
+              <div id="hero-img-uploader"></div>
             </div>
-            <div class="form-group">
-              <label>Hero Tagline / Description</label>
-              <textarea id="hero-tagline" class="form-input form-textarea" rows="3" placeholder="Hero description text..."></textarea>
+            <div class="form-card">
+              <h3>Text</h3>
+              <div class="form-group">
+                <label for="hero-badge">Badge (small text at the top)</label>
+                <input type="text" id="hero-badge" class="form-input" placeholder="Premium Packaged Drinking Water" />
+              </div>
+              <div class="form-group">
+                <label for="hero-tagline">Description</label>
+                <textarea id="hero-tagline" class="form-input form-textarea" rows="4"></textarea>
+              </div>
+              <button class="btn-primary" onclick="saveHero()">Save &amp; publish</button>
             </div>
-            <button class="btn-primary" onclick="saveHero()">💾 Save Hero Section</button>
           </div>
-        </div>
+        </section>
 
-        <!-- ABOUT TAB -->
-        <div class="tab-content" id="tab-about">
-          <div class="tab-header">
-            <h1>About Section</h1>
-            <p>Edit the about section image and description</p>
-          </div>
-          <div class="form-card">
-            <h3>🖼️ About Section Image</h3>
-            <div id="about-img-uploader"><!-- Injected by JS --></div>
-          </div>
-          <div class="form-card">
-            <h3>📝 About Description</h3>
-            <div class="form-group">
-              <textarea id="about-desc-input" class="form-input form-textarea" rows="5" placeholder="About description..."></textarea>
-            </div>
-            <button class="btn-primary" onclick="saveAbout()">💾 Save About Section</button>
-          </div>
-        </div>
-
-        <!-- OFFER POPUPS TAB -->
-        <div class="tab-content" id="tab-offers">
-          <div class="tab-header">
-            <h1>Offer Popups</h1>
-            <p>Create offers for the website welcome popup. Only one enabled offer is shown at a time.</p>
-          </div>
-          <div class="offer-admin-note">💡 Enable an offer to show it on the homepage. When every offer is disabled, visitors will not see an offer popup.</div>
-          <div class="offer-sync-panel">
+        <!-- ===== PRODUCTS ===== -->
+        <section class="tab-content" id="tab-products">
+          <div class="tab-header tab-header-row">
             <div>
-              <strong>Publish to every phone and computer</strong>
-              <p>Enter the Cloudflare offer-sync token once for this browser. It is kept only for this browser session, never in website code.</p>
+              <h1>Products &amp; Prices</h1>
+              <p>Prices here also drive the bulk-order calculator on the website.</p>
             </div>
-            <div class="offer-sync-controls">
-              <input type="password" id="offer-sync-token" class="form-input" placeholder="Cloudflare offer-sync token" autocomplete="off" />
-              <button class="btn-sm btn-edit" onclick="saveOfferSyncToken()">Save Token</button>
-              <button class="btn-sm btn-enable" onclick="publishOfferToAllDevices()">Publish Active Offer</button>
-            </div>
-            <p id="offer-sync-status" class="offer-sync-status">Cloud sync is not configured in this browser yet.</p>
+            <button class="btn-primary" onclick="openAddProduct()">+ Add product</button>
           </div>
-          <button class="btn-primary mb-2" onclick="openAddOffer()">+ Add New Offer</button>
+          <div id="products-list" class="card-grid"></div>
+        </section>
+
+        <!-- ===== OFFERS ===== -->
+        <section class="tab-content" id="tab-offers">
+          <div class="tab-header tab-header-row">
+            <div>
+              <h1>Offer Popup</h1>
+              <p>Shown once to each visitor. Only one offer can be live at a time.</p>
+            </div>
+            <button class="btn-primary" onclick="openAddOffer()">+ New offer</button>
+          </div>
+          <p id="offer-sync-status" class="sync-status"></p>
           <div id="offers-list" class="items-list"></div>
-        </div>
+          <button class="link-btn mt-1" onclick="publishOfferToAllDevices()">Publish the live offer again</button>
+        </section>
 
-        <!-- PRODUCTS TAB -->
-        <div class="tab-content" id="tab-products">
+        <!-- ===== ABOUT ===== -->
+        <section class="tab-content" id="tab-about">
           <div class="tab-header">
-            <h1>Products Management</h1>
-            <p>Add, edit or remove products</p>
+            <h1>Our Story</h1>
+            <p>The photo and story text in the "Purified by direct river" section.</p>
           </div>
-          <button class="btn-primary mb-2" onclick="openAddProduct()">+ Add New Product</button>
-          <div id="products-list" class="items-list"></div>
-        </div>
-
-        <!-- BENEFITS TAB -->
-        <div class="tab-content" id="tab-benefits">
-          <div class="tab-header">
-            <h1>Benefits / Features</h1>
-            <p>Manage the "Why Clara" benefits</p>
+          <div class="form-grid">
+            <div class="form-card">
+              <h3>Photo</h3>
+              <div id="about-img-uploader"></div>
+            </div>
+            <div class="form-card">
+              <h3>Story</h3>
+              <div class="form-group">
+                <label for="about-desc-input">Text</label>
+                <textarea id="about-desc-input" class="form-input form-textarea" rows="7"></textarea>
+              </div>
+              <button class="btn-primary" onclick="saveAbout()">Save &amp; publish</button>
+            </div>
           </div>
-          <button class="btn-primary mb-2" onclick="openAddBenefit()">+ Add Benefit</button>
-          <div id="benefits-list" class="items-list"></div>
-        </div>
+        </section>
 
-        <!-- GALLERY TAB -->
-        <div class="tab-content" id="tab-gallery">
-          <div class="tab-header">
-            <h1>Gallery Slides</h1>
-            <p>Manage homepage gallery / banner slides</p>
-          </div>
-          <button class="btn-primary mb-2" onclick="openAddGallery()">+ Add Slide</button>
-          <div id="gallery-list" class="items-list"></div>
-        </div>
-
-        <!-- TESTIMONIALS TAB -->
-        <div class="tab-content" id="tab-testimonials">
-          <div class="tab-header">
-            <h1>Customer Reviews</h1>
-            <p>Manage testimonials and reviews</p>
-          </div>
-          <button class="btn-primary mb-2" onclick="openAddTestimonial()">+ Add Review</button>
-          <div id="testimonials-list" class="items-list"></div>
-        </div>
-
-        <!-- CONTACT TAB -->
-        <div class="tab-content" id="tab-contact">
-          <div class="tab-header">
-            <h1>Contact & Social</h1>
-            <p>Update contact information and social links</p>
+        <!-- ===== BENEFITS ===== -->
+        <section class="tab-content" id="tab-benefits">
+          <div class="tab-header tab-header-row">
+            <div>
+              <h1>Why CLARA</h1>
+              <p>The first benefit is shown as the large dark card.</p>
+            </div>
+            <button class="btn-primary" onclick="openAddBenefit()">+ Add benefit</button>
           </div>
           <div class="form-card">
+            <h3>Photo for the large card</h3>
+            <div id="why-img-uploader"></div>
+            <button class="btn-primary mt-1" onclick="saveWhyImage()">Save &amp; publish photo</button>
+          </div>
+          <div id="benefits-list" class="items-list"></div>
+        </section>
+
+        <!-- ===== GALLERY ===== -->
+        <section class="tab-content" id="tab-gallery">
+          <div class="tab-header tab-header-row">
+            <div>
+              <h1>Gallery</h1>
+              <p>Wide photos look best (landscape, at least 1600 px wide).</p>
+            </div>
+            <button class="btn-primary" onclick="openAddGallery()">+ Add slide</button>
+          </div>
+          <div id="gallery-list" class="card-grid"></div>
+        </section>
+
+        <!-- ===== TESTIMONIALS ===== -->
+        <section class="tab-content" id="tab-testimonials">
+          <div class="tab-header tab-header-row">
+            <div>
+              <h1>Reviews</h1>
+              <p>Shown only when Google reviews are not available. Add only genuine customer reviews.</p>
+            </div>
+            <button class="btn-primary" onclick="openAddTestimonial()">+ Add review</button>
+          </div>
+          <div id="testimonials-list" class="items-list"></div>
+        </section>
+
+        <!-- ===== CONTACT ===== -->
+        <section class="tab-content" id="tab-contact">
+          <div class="tab-header">
+            <h1>Contact &amp; Social</h1>
+            <p>Used in the contact section, footer, WhatsApp buttons and the bulk-order planner.</p>
+          </div>
+          <div class="form-card narrow">
             <div class="form-row">
               <div class="form-group">
-                <label>Phone Number</label>
+                <label for="c-phone">Phone number</label>
                 <input type="tel" id="c-phone" class="form-input" placeholder="+91 00000 00000" />
               </div>
               <div class="form-group">
-                <label>WhatsApp Number (with country code)</label>
-                <input type="text" id="c-whatsapp" class="form-input" placeholder="919662550051" />
+                <label for="c-whatsapp">WhatsApp number (with 91)</label>
+                <input type="text" id="c-whatsapp" class="form-input" placeholder="919662550051" inputmode="numeric" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="c-phone2">Second phone (optional)</label>
+                <input type="tel" id="c-phone2" class="form-input" placeholder="+91 78747 20676" />
+              </div>
+              <div class="form-group">
+                <label for="c-email">Email</label>
+                <input type="email" id="c-email" class="form-input" />
               </div>
             </div>
             <div class="form-group">
-              <label>Email Address</label>
-              <input type="email" id="c-email" class="form-input" placeholder="info@pureclarawater.com" />
+              <label for="c-address">Address</label>
+              <input type="text" id="c-address" class="form-input" />
             </div>
-            <div class="form-group">
-              <label>Address</label>
-              <input type="text" id="c-address" class="form-input" placeholder="Gujarat, India" />
+            <div class="form-row">
+              <div class="form-group">
+                <label for="c-instagram">Instagram (with @)</label>
+                <input type="text" id="c-instagram" class="form-input" placeholder="@purewater_clara" />
+              </div>
+              <div class="form-group">
+                <label for="c-review">Google review link</label>
+                <input type="url" id="c-review" class="form-input" placeholder="https://g.page/r/…/review" />
+              </div>
             </div>
-            <div class="form-group">
-              <label>Instagram Handle (with @)</label>
-              <input type="text" id="c-instagram" class="form-input" placeholder="@purewater_clara" />
-            </div>
-            <button class="btn-primary" onclick="saveContact()">💾 Save Contact</button>
+            <button class="btn-primary" onclick="saveContact()">Save &amp; publish</button>
           </div>
-        </div>
+        </section>
 
-        <!-- DEALER TAB -->
-        <div class="tab-content" id="tab-dealer">
+        <!-- ===== DEALER ===== -->
+        <section class="tab-content" id="tab-dealer">
           <div class="tab-header">
-            <h1>Dealership Section</h1>
-            <p>Manage dealership information</p>
+            <h1>Dealership</h1>
+            <p>The "Become a CLARA dealer" section.</p>
           </div>
-          <div class="form-card">
+          <div class="form-card narrow">
             <div class="form-group">
-              <label>Dealership Inquiry Text</label>
+              <label for="d-text">Text</label>
               <textarea id="d-text" class="form-input form-textarea" rows="3"></textarea>
             </div>
             <div class="form-row">
               <div class="form-group">
-                <label>Dealer Phone</label>
-                <input type="tel" id="d-phone" class="form-input" placeholder="9662550051" />
+                <label for="d-phone">Dealer phone</label>
+                <input type="tel" id="d-phone" class="form-input" />
               </div>
               <div class="form-group">
-                <label>Dealer Email</label>
-                <input type="email" id="d-email" class="form-input" placeholder="info@pureclarawater.com" />
+                <label for="d-email">Dealer email</label>
+                <input type="email" id="d-email" class="form-input" />
               </div>
             </div>
-            <button class="btn-primary" onclick="saveDealer()">💾 Save Dealership</button>
+            <button class="btn-primary" onclick="saveDealer()">Save &amp; publish</button>
           </div>
-        </div>
+        </section>
 
-        <!-- FOOTER TAB -->
-        <div class="tab-content" id="tab-footer">
+        <!-- ===== MAP ===== -->
+        <section class="tab-content" id="tab-map">
           <div class="tab-header">
-            <h1>Footer Content</h1>
-            <p>Edit footer description and copyright</p>
+            <h1>Factory Location</h1>
+            <p>The map and visiting details at the bottom of the website.</p>
           </div>
-          <div class="form-card">
-            <div class="form-group">
-              <label>Footer Description</label>
-              <textarea id="f-desc" class="form-input form-textarea" rows="3"></textarea>
+          <div class="form-card narrow">
+            <div class="form-group search-wrap">
+              <label for="map-search-input">Search for a place</label>
+              <input type="search" id="map-search-input" class="form-input" placeholder="Type at least 3 letters, e.g. Huka Gujarat" autocomplete="off" />
+              <div id="map-search-results" class="search-results hidden"></div>
+              <p class="form-help-text">Pick a result to fill in the coordinates and address automatically.</p>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="map-lat">Latitude</label>
+                <input type="number" id="map-lat" class="form-input" step="any" />
+              </div>
+              <div class="form-group">
+                <label for="map-lng">Longitude</label>
+                <input type="number" id="map-lng" class="form-input" step="any" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="map-zoom">Zoom (1–20)</label>
+                <input type="number" id="map-zoom" class="form-input" min="1" max="20" />
+              </div>
+              <div class="form-group">
+                <label for="map-factory-name">Place name</label>
+                <input type="text" id="map-factory-name" class="form-input" />
+              </div>
             </div>
             <div class="form-group">
-              <label>Copyright Text</label>
-              <input type="text" id="f-copyright" class="form-input" />
+              <label for="map-address">Full address</label>
+              <input type="text" id="map-address" class="form-input" />
             </div>
-            <button class="btn-primary" onclick="saveFooter()">💾 Save Footer</button>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="map-phone">Phone</label>
+                <input type="tel" id="map-phone" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label for="map-email">Email</label>
+                <input type="email" id="map-email" class="form-input" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="map-timings">Opening hours</label>
+              <input type="text" id="map-timings" class="form-input" placeholder="Mon - Sat: 9:00 AM - 6:00 PM" />
+            </div>
+            <button class="btn-primary" onclick="saveMapSettings()">Save &amp; publish</button>
           </div>
-        </div>
+        </section>
 
-        <!-- AR BEVERAGES TAB -->
-        <div class="tab-content" id="tab-ar-beverages">
+        <!-- ===== AR BEVERAGES ===== -->
+        <section class="tab-content" id="tab-ar-beverages">
           <div class="tab-header">
             <h1>AR Beverages</h1>
-            <p>Edit parent venture description, title, badge, and slogan</p>
+            <p>The parent-company section.</p>
           </div>
-          <div class="form-card">
-            <div class="form-group">
-              <label>Section Badge Label</label>
-              <input type="text" id="ar-badge-input" class="form-input" placeholder="Parent Venture" />
+          <div class="form-card narrow">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ar-badge-input">Small label</label>
+                <input type="text" id="ar-badge-input" class="form-input" placeholder="Parent Venture" />
+              </div>
+              <div class="form-group">
+                <label for="ar-title-input">Title</label>
+                <input type="text" id="ar-title-input" class="form-input" placeholder="AR BEVERAGES" />
+              </div>
             </div>
             <div class="form-group">
-              <label>Venture Title</label>
-              <input type="text" id="ar-title-input" class="form-input" placeholder="AR BEVERAGES" />
-            </div>
-            <div class="form-group">
-              <label>Slogan (Believe In Purity)</label>
+              <label for="ar-slogan-input">Slogan</label>
               <input type="text" id="ar-slogan-input" class="form-input" placeholder="Believe In Purity" />
             </div>
             <div class="form-group">
-              <label>Venture Description</label>
-              <textarea id="ar-desc-input" class="form-input form-textarea" rows="5" placeholder="Description of the parent venture..."></textarea>
+              <label for="ar-desc-input">Description</label>
+              <textarea id="ar-desc-input" class="form-input form-textarea" rows="5"></textarea>
             </div>
-            <button class="btn-primary" onclick="saveArBeverages()">💾 Save AR Beverages</button>
+            <button class="btn-primary" onclick="saveArBeverages()">Save &amp; publish</button>
           </div>
-        </div>
+        </section>
 
-        <!-- FACTORY MAP TAB -->
-        <div class="tab-content" id="tab-map">
+        <!-- ===== FOOTER ===== -->
+        <section class="tab-content" id="tab-footer">
           <div class="tab-header">
-            <h1>Factory Map Settings</h1>
-            <p>Configure your factory location, map settings, and Google Maps API key.</p>
+            <h1>Footer</h1>
+            <p>The short description and copyright line at the very bottom.</p>
           </div>
-          <div class="form-card">
-            <h3>🔑 API Configuration</h3>
+          <div class="form-card narrow">
             <div class="form-group">
-              <label>Google Maps API Key</label>
-              <input type="text" id="map-api-key" class="form-input" placeholder="AIzaSy..." />
-              <p class="form-help-text" style="color:var(--text-secondary);font-size:0.75rem;margin-top:0.5rem;line-height:1.4;">
-                For the live public website, paste the browser-restricted key in <code>map-config.js</code> and deploy it to GitHub. Saving this field only changes the current browser.
-              </p>
-            </div>
-          </div>
-          <div class="form-card">
-            <h3>📍 Factory Location Details</h3>
-            <div class="form-group" style="margin-bottom:1.5rem; position:relative;">
-              <label>🔍 Search Location</label>
-              <div style="display:flex; gap:10px;">
-                <input type="text" id="map-search-input" class="form-input" placeholder="Search for your factory or location..." style="flex:1;" />
-                <button type="button" id="btn-init-search" class="btn-primary btn-sm" onclick="initOsmSearchFallback()" style="white-space:nowrap; cursor:pointer;">Enable Search</button>
-              </div>
-              <div id="map-search-results" style="display:none; position:absolute; left:0; right:0; top:100%; z-index:1001; background:var(--dark-3); border:var(--border); border-radius:var(--radius-sm); max-height:220px; overflow-y:auto; box-shadow:var(--shadow); margin-top:5px;"></div>
-              <p class="form-help-text" style="color:var(--text-secondary);font-size:0.75rem;margin-top:0.5rem;line-height:1.4;">
-                Type a location and select it from the dropdown. Latitude, Longitude, and Address fields will update automatically.
-              </p>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Latitude</label>
-                <input type="number" id="map-lat" class="form-input" step="any" placeholder="23.073171" />
-              </div>
-              <div class="form-group">
-                <label>Longitude</label>
-                <input type="number" id="map-lng" class="form-input" step="any" placeholder="72.731736" />
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Map Zoom Level (1 to 20)</label>
-                <input type="number" id="map-zoom" class="form-input" min="1" max="20" placeholder="8" />
-              </div>
-              <div class="form-group">
-                <label>Factory Name (Marker Title)</label>
-                <input type="text" id="map-factory-name" class="form-input" placeholder="Huka Gam, Huka, Gujarat 382330" />
-              </div>
+              <label for="f-desc">Description</label>
+              <textarea id="f-desc" class="form-input form-textarea" rows="3"></textarea>
             </div>
             <div class="form-group">
-              <label>Detailed Address (Shown in details card & directions)</label>
-              <input type="text" id="map-address" class="form-input" placeholder="AR Beverages, Gujarat, India" />
+              <label for="f-copyright">Copyright text</label>
+              <input type="text" id="f-copyright" class="form-input" />
             </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Factory Phone Number</label>
-                <input type="tel" id="map-phone" class="form-input" placeholder="+91 96625 50051" />
-              </div>
-              <div class="form-group">
-                <label>Factory Email Address</label>
-                <input type="email" id="map-email" class="form-input" placeholder="info@pureclarawater.com" />
-              </div>
-            </div>
-            <div class="form-group">
-              <label>Operating Hours / Timings</label>
-              <input type="text" id="map-timings" class="form-input" placeholder="Mon - Sat: 9:00 AM - 6:00 PM" />
-            </div>
-            <button class="btn-primary" onclick="saveMapSettings()">💾 Save Map Settings</button>
+            <button class="btn-primary" onclick="saveFooter()">Save &amp; publish</button>
           </div>
-        </div>
+        </section>
 
-        <!-- SETTINGS TAB -->
-        <div class="tab-content" id="tab-settings">
+        <!-- ===== SETTINGS ===== -->
+        <section class="tab-content" id="tab-settings">
           <div class="tab-header">
             <h1>Settings</h1>
-            <p>Admin credentials and data management</p>
+            <p>Password and website data.</p>
           </div>
-          <div class="form-card">
-            <h3>Change Admin Password</h3>
-            <div class="form-group">
-              <label>Current Password</label>
-              <input type="password" id="s-current" class="form-input" />
-            </div>
-            <div class="form-group">
-              <label>New Password</label>
-              <input type="password" id="s-new" class="form-input" />
-            </div>
-            <div class="form-group">
-              <label>Confirm New Password</label>
-              <input type="password" id="s-confirm" class="form-input" />
-            </div>
-            <button class="btn-primary" onclick="changePassword()">🔒 Change Password</button>
-            <div id="pw-msg" class="save-msg" style="margin-top:0.75rem;"></div>
+          <div class="form-card narrow">
+            <h3>Admin password</h3>
+            <p class="muted">The admin password is the <code>OFFER_ADMIN_TOKEN</code> secret of the <code>clara-offers-api</code> Worker. To change it: Cloudflare → Workers &amp; Pages → clara-offers-api → Settings → Variables and secrets → edit <code>OFFER_ADMIN_TOKEN</code> → Deploy. Then log in here again.</p>
           </div>
-          <div class="form-card danger-zone">
-            <h3>⚠️ Data Management</h3>
-            <p style="color:#94a3b8;margin-bottom:1rem;">Reset all website content to default values. This cannot be undone.</p>
-            <button class="btn-danger" onclick="resetData()">🗑️ Reset All Data to Default</button>
+          <div class="form-card narrow danger-zone">
+            <h3>Reset website content</h3>
+            <p class="muted">Replaces every text, price and photo on the live website with the original defaults. Customer requests and the offer popup are not affected.</p>
+            <button class="btn-danger" onclick="resetData()">Reset to defaults</button>
           </div>
-        </div>
+        </section>
 
       </main>
     </div>
   </div>
 
-  <!-- MODAL for Add/Edit items -->
-  <div class="modal-overlay" id="admin-modal">
+  <!-- ===== MODAL ===== -->
+  <div class="modal-overlay" id="admin-modal" role="dialog" aria-modal="true">
     <div class="modal-box">
-      <button class="modal-close" onclick="closeAdminModal()">✕</button>
+      <button class="modal-close" onclick="closeAdminModal()" aria-label="Close">✕</button>
       <div id="modal-form-content"></div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status"></div>
 
   <script src="map-config.js"></script>
   <script src="offer-config.js"></script>
